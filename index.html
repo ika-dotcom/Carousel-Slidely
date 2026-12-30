@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Carousel Slidely"><meta property="og:description" content="Bikin carousel promosi produk digital sampai 10 slide, tinggal ketik tema.">
+<title>Carousel Slidely</title>
+<meta name="claude:search" content="Pembuat carousel Instagram dan Story bergaya kartun 3D pastel untuk promosi produk digital. Judul dalam awan, catatan kuning sobek, bubble ikon, dan karakter kartun. Bisa upload gambar AI sendiri, edit teks, lalu unduh PNG sampai 10 slide.">
+<style>
+:root{--bg:#f6f1ff;--card:#fff;--ink:#2b2068;--mut:#7b73a0;--ac:#6a3fe0;--ln:#e5ddf7}
+@media(prefers-color-scheme:dark){:root{--bg:#17132a;--card:#231d3d;--ink:#f1edff;--mut:#a79fcc;--ac:#a58bff;--ln:#38305c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Nunito,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Nunito:wght@600;700;800&display=swap">
+</head><body>
+<style>
+main{max-width:560px;margin:auto;padding:18px 16px 60px}
+h1{font:800 27px/1.1 'Baloo 2',sans-serif;margin:4px 0}
+.sub{color:var(--mut);margin:0 0 16px}
+.box{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:14px;margin-bottom:14px}
+.box h2{font:800 17px 'Baloo 2',sans-serif;margin:0 0 8px}
+label{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:10px 0 5px}
+input[type=text],textarea{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:12px;padding:11px;font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid var(--ln);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 12px;font:700 13px Nunito,sans-serif}
+.chip.on{border-color:var(--ac);background:var(--ac);color:#fff}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1px solid #0002}
+.btn{border:0;border-radius:14px;padding:13px;font:800 15px Nunito,sans-serif;background:var(--ac);color:#fff;width:100%;margin-top:10px}
+.btn.alt{background:var(--bg);color:var(--ink);border:1.5px solid var(--ln)}
+.btn:disabled{opacity:.5}
+.hint{font-size:12px;color:var(--mut);margin:4px 0 0}
+#msg,#dmsg{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<main>
+<style>
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:22px 18px 18px;margin-bottom:16px;color:#fff;background:linear-gradient(135deg,#2E1F63,#6A3FE0 58%,#FF8FB8)}
+.hero:before{content:"";position:absolute;right:-50px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,226,122,.3)}
+
+.hero h1{font:800 36px/1 'Baloo 2',sans-serif;margin:0 0 8px;position:relative}
+.hero h1 span{color:#FFE27A}
+.hero p{margin:0 0 12px;font-size:13.5px;color:#F1EAFF;max-width:62%;position:relative}
+.hero .ch{max-width:52%;display:flex;flex-wrap:wrap;gap:6px;position:relative}
+.hero .ch i{font-style:normal;font-size:11px;font-weight:800;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.4);border-radius:20px;padding:4px 10px}
+.hero .cd{position:absolute;right:16px;bottom:14px;display:flex}
+.hero .cd canvas{width:76px;height:95px;border-radius:14px;margin-left:-18px;border:3px solid #fff;box-shadow:0 6px 14px rgba(20,5,60,.35)}
+.hero .cd canvas:nth-child(1){transform:rotate(-8deg)}.hero .cd canvas:nth-child(3){transform:rotate(8deg)}
+.hero .cd b{width:62px;height:92px;border-radius:14px;margin-left:-14px;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 6px 14px rgba(20,5,60,.35)}
+</style>
+<div class="hero"><h1>Carousel <span>Slidely</span></h1>
+<p>Bikin carousel promosi produk digital sampai 10 slide, tinggal ketik tema.</p>
+<div class="ch"><i>13 gaya visual</i><i>28 visual</i><i>6 latar</i><i>Unduh PNG</i></div>
+<div class="cd"><canvas id="hc1"></canvas><canvas id="hc2"></canvas><canvas id="hc3"></canvas></div></div>
+<div class="box"><h2>1. Tema konten</h2>
+<textarea id="topic">Worksheet gunting tempel untuk anak TK</textarea>
+<label>Target audiens</label><input type="text" id="aud" value="Guru TK dan orang tua">
+<label>Fakta / poin wajib (harga, bonus, keunggulan; opsional)</label><textarea id="facts" placeholder="Contoh: 50 halaman, bisa dicetak atau dikerjakan di HP, bonus 10 template, harga Rp25.000"></textarea>
+<label>Ajakan di slide terakhir</label><input type="text" id="cta" placeholder="Komen MAU atau klik link di bio">
+<label>Arah isi</label><div class="chips" id="kinds"></div>
+<label>Gaya bahasa</label><div class="chips" id="tones"></div>
+<label>Jumlah slide: <span id="nv">7</span></label>
+<input type="range" id="n" min="3" max="10" value="7" style="width:100%">
+<button class="btn" id="ai" hidden>🪄 Tulis isi dengan AI</button>
+<button class="btn alt" id="tpl">⚡ Generate cepat (template, tanpa AI)</button>
+<p class="hint">Tombol AI memakai tema, audiens, dan fakta di atas untuk menulis isi yang spesifik. Template hanya kerangka umum yang tetap menyesuaikan visualnya dengan tema.</p>
+<div id="msg"></div></div>
+<style>
+.stage{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:18px;scrollbar-width:none;min-width:0}
+.stage canvas{width:100%;flex:0 0 100%;scroll-snap-align:center;border-radius:18px;display:block;box-shadow:0 4px 16px #3a1f8a22}
+.nav{display:flex;align-items:center;justify-content:space-between;margin:10px 0}
+.nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);font-size:20px}
+</style>
+<div class="stage" id="stage"></div>
+<div class="nav"><button id="prev" aria-label="Sebelumnya">‹</button><b id="pos"></b><button id="next" aria-label="Berikutnya">›</button></div>
+<div id="gal" style="margin-top:10px"><button class="btn" id="showimg" style="width:100%">🖼️ Tampilkan gambar untuk disimpan</button><button class="btn alt" id="shareimg" style="width:100%;margin-top:8px" hidden>📲 Simpan / bagikan ke HP</button><div id="galmsg" style="font-size:12px;color:var(--mut);margin-top:6px"></div><div id="galbox" style="display:grid;gap:12px;margin-top:10px"></div></div>
+<div id="dl" hidden><button class="btn" id="one">⬇️ Unduh slide ini (PNG)</button><button class="btn alt" id="all">📦 Unduh semua slide (ZIP)</button></div>
+<div id="dmsg"></div>
+<div class="box" style="margin-top:14px"><h2>2. Gaya visual</h2><div class="chips" id="styles"></div>
+<p class="hint" id="sdesc"></p>
+<p class="hint">Tiap gaya dirender dengan teknik berbeda (bayangan 3D, cat air, kain flanel, garis tebal, dan lainnya) langsung di tool ini. Hasilnya tetap ilustrasi hasil kode. Untuk kualitas Pixar atau foto-realistik yang sesungguhnya, salin prompt di bagian 4, buat gambarnya di generator gambar AI, lalu upload.</p></div>
+<div class="box"><h2>3. Tampilan</h2>
+<label>Warna tema</label><div class="chips" id="themes"></div>
+<label>Ukuran</label><div class="chips" id="ratios"></div>
+<label>Bar atas ala website</label><div class="chips" id="navc"></div>
+<label>Petunjuk geser (panah dan tombol Geser) di tiap slide</label><div class="chips" id="swc"></div>
+<label>Nama brand di bar atas</label><input type="text" id="brand" value="TokoKamu.id">
+<button class="btn alt" id="autov">🎨 Pilih visual otomatis sesuai isi slide</button>
+<button class="btn alt" id="mixv">🔀 Acak latar & tata letak</button></div>
+<div class="box"><h2>4. Edit slide ini</h2>
+<div id="revbox" hidden><label>Minta AI merevisi slide ini</label><input type="text" id="frev" placeholder="Contoh: buat lebih singkat, tambahkan manfaat untuk guru">
+<button class="btn alt" id="revbtn">🪄 Revisi slide ini dengan AI</button></div>
+<label>Judul — kata di dalam [[ ]] jadi highlight ungu</label><textarea id="ft"></textarea>
+<label>Catatan kuning — kata di dalam ** ** jadi tebal</label><textarea id="fn"></textarea>
+<label>Bubble ikon (maks 3 baris: emoji lalu spasi lalu teks)</label><textarea id="fc"></textarea>
+<label>Ide adegan gambar (Inggris, untuk prompt AI; kosongkan untuk otomatis)</label><textarea id="fip" style="min-height:60px"></textarea>
+<label>Visual bawaan (karakter dan objek)</label><div class="chips" id="scs" style="max-height:190px;overflow:auto"></div>
+<label>Latar</label><div class="chips" id="bgs"></div>
+<label>Tata letak judul</label><div class="chips" id="lys"></div>
+<label>Atau pakai gambar sendiri (hasil AI / mockup produk)</label><input type="file" id="file" accept="image/*">
+<div class="chips" id="fits" style="margin-top:8px"></div>
+<button class="btn alt" id="rmimg">Hapus gambar</button>
+<button class="btn alt" id="pr">📋 Salin prompt slide ini</button><button class="btn alt" id="prall">📋 Salin prompt semua slide</button>
+<p class="hint">Prompt otomatis mengikuti gaya visual, warna tema, ukuran, dan ide adegan slide ini. Teks judul tetap ditempel oleh tool ini, jadi gambar AI dibuat tanpa tulisan.</p></div>
+<div class="box"><h2>5. Caption</h2><textarea id="cap" style="min-height:130px"></textarea>
+<button class="btn alt" id="copy">📋 Salin caption</button></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const FH="'Baloo 2',Nunito,sans-serif",FB="Nunito,sans-serif";
+const TH=[
+{n:"Lavender",b:["#b9a3f3","#d9cbfb","#f5ecff"],p:"#5a2fc2",hl:"#ffd447",ink:"#2b2068",g:"#d3b3f7",bo:"#4b52cf",ch:["#ffe3f1","#e3eeff","#f1e6ff"]},
+{n:"Pink Permen",b:["#ffa6cb","#ffd0e4","#fff1f7"],p:"#d12a76",hl:"#fff176",ink:"#561438",g:"#ff9cc6",bo:"#7e5bf5",ch:["#ffe3ef","#ffeccf","#efe3ff"]},
+{n:"Mint Segar",b:["#8fe3c8","#c5f3e4","#f0fffa"],p:"#0b8466",hl:"#ffe066",ink:"#0f3d31",g:"#7fd8bf",bo:"#3f7fe0",ch:["#e0fff3","#fff4cf","#e3f0ff"]},
+{n:"Peach Hangat",b:["#ffb994","#ffd8c3","#fff4ec"],p:"#d9501f",hl:"#fff0a0",ink:"#582612",g:"#ffa77c",bo:"#8d63e8",ch:["#fff0e2","#ffe0ec","#e6f0ff"]},
+{n:"Biru Langit",b:["#93c9ff","#c6e2ff","#f0f8ff"],p:"#1f66d6",hl:"#ffd447",ink:"#12315e",g:"#8cc0ff",bo:"#5a46d6",ch:["#e2f1ff","#ffeaf2","#f0ebff"]}];
+const SCN=[
+{n:"Duo bingung",k:"duo",m:"bingung",ip:"a young woman and a young man looking confused at a laptop"},
+{n:"Duo semangat",k:"duo",m:"senang",ip:"a young woman and a young man smiling excitedly at a laptop"},
+{n:"Duo kaget",k:"duo",m:"kaget",ip:"a young woman and a young man surprised at a laptop"},
+{n:"Cewek bingung",k:"girl",m:"bingung",ip:"a young woman looking confused at a laptop"},
+{n:"Cewek senang",k:"girl",m:"senang",ip:"a happy young woman working on a laptop"},
+{n:"Cowok bingung",k:"boy",m:"bingung",ip:"a young man looking confused at a laptop"},
+{n:"Cowok senang",k:"boy",m:"senang",ip:"a happy young man working on a laptop"},
+{n:"Laptop saja",k:"lap",m:"senang",ip:"a laptop with a shop icon on a desk with sparkles"},
+{n:"Tanpa visual",k:"none",m:"",ip:""}];
+[["Worksheet & alat tulis","ws","a printable kids worksheet with cut-and-paste activities, scissors and crayons on a table"],
+["Buku / Ebook","book","a colorful ebook cover with a stack of books and a lightbulb"],
+["HP & aplikasi","phone","a smartphone showing colorful app tiles and notifications"],
+["Toko online (laptop)","shopLap","a laptop showing an online shop page with product cards and a shopping cart"],
+["Printer","printer","a home printer printing a colorful worksheet page"],
+["Kado / bonus","gift","a big gift box with ribbon and confetti"],
+["Grafik cuan","chart","a rising bar chart with a rocket and gold coins"],
+["Chat WhatsApp","chat","a smartphone with chat bubbles from happy customers"],
+["Promo / megafon","mega","a megaphone with a promo tag and sound waves"],
+["Checklist","clip","a clipboard checklist with green checkmarks and a pencil"],
+["Ide / bohlam","bulb","a glowing lightbulb with small icons around it"],
+["Piala / testimoni","trophy","a golden trophy with five stars and clapping hands"],
+["Kalender / jadwal","cal","a calendar with highlighted dates and an alarm clock"],
+["Target","target","an archery target with an arrow in the bullseye"],
+["Belanja","shopbag","a shopping bag with a heart, a cart and price tags"],
+["Balok ABC","blocks","colorful ABC toy blocks with a rainbow and a teddy bear"],
+["Video konten","video","a smartphone on a tripod recording a video with hearts and likes"],
+["Papan tulis kelas","board","a classroom chalkboard with ABC 123 and an apple"],
+["Toko / storefront","store","a cute small shop storefront with a striped awning and an open sign"]].forEach(a=>SCN.push({n:a[0],k:"obj",o:a[1],ip:a[2]}));
+const SC=SCN.map(x=>x.n);
+const BGN=["Ruangan","Kelas","Taman","Toko","Polos","Sinar"],LYN=["Awan putih","Poster tanpa kotak","Kartu warna"];
+const TONES=["santai & akrab","profesional & meyakinkan","ceria & playful"];
+const R={"9:16 Story":[1080,1920],"4:5 IG":[1080,1350],"1:1 Feed":[1080,1080]};
+const KINDS=["Promosi produk","Edukasi","Tips & trik","Peluang cuan"];
+const STY=[
+{n:"3D Pixar",f:{p3d:1,eye:"pix",vig:.12},p:"Pixar-style 3D animated movie still, rounded stylized characters with big expressive glossy eyes, soft cinematic lighting, subsurface scattering on skin, detailed fabric and hair, shallow depth of field",d:"Bentuk membulat, bayangan lembut, kilau di kepala dan baju, mata besar mengkilap. Ini render kode, jadi lebih sederhana dari film Pixar sungguhan."},
+{n:"3D Realistik",f:{p3d:1,real:1,eye:"real",vig:.38},p:"Photorealistic 3D render, realistic human proportions, detailed skin, individual hair strands, natural eyes and lips, cinematic soft lighting, shallow depth of field, 85mm lens, subtle film grain",d:"Proporsi wajah lebih nyata: mata almond, bibir, hidung berbayang, dan pencahayaan sinematik gelap di tepi."},
+{n:"3D Watercolor",f:{p3d:1,wc:1,grain:2,eye:"pix"},p:"3D rendered characters with watercolor painting texture, soft bleeding edges, visible paper grain, translucent pastel washes, dreamy",d:"Bentuk 3D dengan warna transparan, tepi cat air yang meresap, bercak warna, dan tekstur kertas."},
+{n:"Kartun 2D",f:{line:1,lc:"#1b1b2b",lw:10,cel:1,eye:"cart"},p:"Classic 2D cartoon illustration, thick black outlines, bold flat colors with cel shading, halftone dot texture, expressive faces",d:"Garis hitam tebal, warna cerah, bayangan cel, dan titik halftone."},
+{n:"DIY kain flanel",f:{diy:1,grain:1,eye:"btn"},p:"Handmade felt and fabric craft diorama, stitched edges, button eyes, kraft cardboard and washi tape background, soft cut-paper shadows, DIY craft photo",d:"Seperti boneka kain flanel: jahitan putus-putus, mata kancing, bayangan kertas, dan lakban washi."},
+{n:"Kawaii",f:{kw:1},p:"Kawaii style, chibi proportions, big head, huge sparkling eyes, tiny mouth, rosy cheeks, pastel pink and mint colors, stars and hearts, sticker-like",d:"Kepala besar, mata bulat berkilau, mulut mungil, pipi merona."},
+{n:"Goresan tangan (seperti contohmu)",f:{line:1,flat:1,grain:1},p:"Warm hand-drawn gouache and colored pencil illustration, visible brown ink outlines, flat soft colors with painterly texture, anime-inspired slice-of-life scene, rosy blush cheeks, simple dot eyes, pastel blue and peach palette, cozy detailed background",d:"Gaya gambar yang kamu kirim: garis tangan coklat, warna datar lembut, pipi merona."},
+{n:"Kartun 3D lembut",f:{},p:"Cute 3D cartoon illustration, smooth rounded shapes, soft studio lighting, glossy pastel materials",d:"Kartun 3D sederhana dengan gradasi halus."},
+{n:"Flat vector",f:{flat:1},p:"Modern flat vector illustration, clean geometric shapes, limited pastel palette, no outlines, minimal shading",d:"Warna datar, bentuk geometris, bersih dan modern."},
+{n:"Anime Ghibli",f:{flat:1,grain:1},p:"Studio Ghibli-inspired anime background art, soft painterly clouds and light, gentle natural colors, nostalgic and warm",d:"Nuansa anime lembut ala film Ghibli."},
+{n:"Clay 3D",f:{p3d:1,matte:1,grain:1,eye:"pix"},p:"Claymation plasticine 3D style, soft fingerprint texture, chunky rounded matte forms, tilt-shift macro look, pastel colors",d:"Bentuk 3D mate tebal seperti tanah liat, tanpa kilap."},
+{n:"Paper cut",f:{flat:1,sh:1,grain:1},p:"Layered paper-cut craft diorama, soft shadows between paper layers, pastel colored paper textures",d:"Lapisan kertas datar dengan bayangan bertumpuk."},
+{n:"Doodle sticker",f:{line:1,flat:1},p:"Playful hand-drawn doodle sticker style, marker outlines, white sticker border, bright pastel fills",d:"Corat-coret lucu bergaris spidol."}];
+let SM=null,st={tone:0,v:0,th:0,r:"9:16 Story",k:0,i:0,nav:1,slides:[]},dls=null;
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+function shade(h,a){if(h.length==4)h="#"+h[1]+h[1]+h[2]+h[2]+h[3]+h[3];const n=parseInt(h.slice(1),16),f=v=>Math.max(0,Math.min(255,v+a));return "#"+[n>>16&255,n>>8&255,n&255].map(f).map(v=>v.toString(16).padStart(2,"0")).join("")}
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+let LN=0,FL=0,ON=0,V={},NT=null;
+const STK=c=>{if(LN){c.save();c.lineWidth=V.lw||7;c.strokeStyle=V.lc||"#4a3228";c.lineJoin="round";c.stroke();c.restore()}};
+const isHex=f=>typeof f=="string"&&f[0]=="#";
+function G3(c,f,x,y,w,h){if(!isHex(f))return f;const g=c.createLinearGradient(x,y,x+w*.7,y+h);g.addColorStop(0,shade(f,V.real?26:40));g.addColorStop(.5,f);g.addColorStop(1,shade(f,V.real?-55:-42));return g}
+function paint(c,f,x,y,w,h){
+ if(!ON||(typeof f=="string"&&!isHex(f))){c.fillStyle=f;c.fill();return}
+ const sh=V.diy||V.sh;c.save();
+ if(V.p3d||sh){c.shadowColor=sh?"rgba(0,0,0,.3)":"rgba(40,20,90,.32)";c.shadowBlur=sh?5:22;c.shadowOffsetX=sh?3:0;c.shadowOffsetY=sh?6:10}
+ if(V.wc)c.globalAlpha=.86;
+ c.fillStyle=V.p3d?G3(c,f,x,y,w,h):f;c.fill();c.restore();
+ if(w<30||h<30)return;
+ if(V.p3d&&!V.matte){c.save();c.clip();const g=c.createRadialGradient(x+w*.3,y+h*.22,0,x+w*.3,y+h*.22,Math.max(w,h)*.55);g.addColorStop(0,"rgba(255,255,255,"+(V.real?.22:.4)+")");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(x,y,w,h);c.restore()}
+ if(V.cel){c.save();c.clip();c.fillStyle="rgba(20,10,50,.14)";c.fillRect(x,y+h*.64,w,h*.4);c.restore()}
+ if(V.wc){c.save();c.globalAlpha=.4;c.strokeStyle=isHex(f)?shade(f,-50):"#5a4a7a";c.lineWidth=5;c.stroke();c.globalAlpha=.16;c.translate(5,4);c.fillStyle=f;c.fill();c.restore()}
+ if(V.diy){c.save();c.setLineDash([14,10]);c.lineWidth=4;c.strokeStyle="rgba(255,255,255,.9)";c.stroke();c.restore()}}
+function F(c,x=-200,y=-200,w=400,h=400){paint(c,c.fillStyle,x,y,w,h);STK(c)}
+function LG(c,x0,y0,x1,y1,a,b){return FL?a:lg(c,x0,y0,x1,y1,a,b)}
+function fillRR(c,x,y,w,h,r,f){rr(c,x,y,w,h,r);paint(c,f,x,y,w,h);STK(c)}
+function circ(c,x,y,r,f){c.beginPath();c.arc(x,y,r,0,7);paint(c,f,x-r,y-r,2*r,2*r);STK(c)}
+function ell(c,x,y,rx,ry,f){c.beginPath();c.ellipse(x,y,rx,ry,0,0,7);paint(c,f,x-rx,y-ry,2*rx,2*ry);STK(c)}
+function grain(c,W,H,a){if(!a)return;if(!NT){NT=document.createElement("canvas");NT.width=NT.height=256;const n=NT.getContext("2d"),d=n.createImageData(256,256);let z=7;for(let i=0;i<d.data.length;i+=4){z=(z*16807)%2147483647;const v=200+(z/2147483647)*55|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}n.putImageData(d,0,0)}
+ c.save();c.globalCompositeOperation="multiply";c.globalAlpha=a==2?.55:.28;c.fillStyle=c.createPattern(NT,"repeat");c.fillRect(0,0,W,H);
+ if(a==2){c.globalCompositeOperation="source-over";c.globalAlpha=.12;c.fillStyle="#fff7ea";c.fillRect(0,0,W,H)}c.restore()}
+function lg(c,x0,y0,x1,y1,a,b){const g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g}
+function cloud(c,x,y,w,h,r,f){c.beginPath();c.roundRect(x,y,w,h,Math.min(h/2,r*1.4));
+ const nx=Math.max(2,Math.round(w/(r*1.9))),ny=Math.max(1,Math.round(h/(r*1.9))),m=[];
+ for(let i=0;i<=nx;i++){const px=x+r*.9+(w-r*1.8)*i/nx;m.push([px,y+r*.1],[px,y+h-r*.1])}
+ for(let j=0;j<=ny;j++){const py=y+r*.9+(h-r*1.8)*j/ny;m.push([x+r*.1,py],[x+w-r*.1,py])}
+ for(const [px,py] of m){c.moveTo(px+r,py);c.arc(px,py,r,0,7)}
+ c.fillStyle=f;c.fill()}
+function torn(c,x,y,w,h,seed,f){const j=i=>(((Math.sin(seed*91+i*12.9898)*43758.5453)%1)+1)%1*9;let k=0;const s=26;
+ c.beginPath();c.moveTo(x+j(k++),y+j(k++));
+ for(let px=x+s;px<x+w;px+=s)c.lineTo(px,y+j(k++));
+ for(let py=y+s;py<y+h;py+=s)c.lineTo(x+w-j(k++),py);
+ for(let px=x+w-s;px>x;px-=s)c.lineTo(px,y+h-j(k++));
+ for(let py=y+h-s;py>y;py-=s)c.lineTo(x+j(k++),py);
+ c.closePath();c.fillStyle=f;c.fill()}
+function shop(c,x,y,s,col){c.save();c.translate(x,y);fillRR(c,s*.1,s*.38,s*.8,s*.6,s*.08,col);fillRR(c,s*.4,s*.62,s*.22,s*.36,s*.04,"#fff");
+ for(let i=0;i<5;i++){c.beginPath();c.roundRect(s*i/5,0,s/5+1,s*.42,i==0?[s*.12,0,0,s*.12]:i==4?[0,s*.12,s*.12,0]:0);c.fillStyle=i%2?"#fff":"#ffc933";c.fill();c.lineWidth=s*.035;c.strokeStyle=col;c.stroke()}c.restore()}
+function spark(c,x,y,s,col){c.beginPath();c.moveTo(x,y-s);c.quadraticCurveTo(x,y,x+s,y);c.quadraticCurveTo(x,y,x,y+s);c.quadraticCurveTo(x,y,x-s,y);c.quadraticCurveTo(x,y,x,y-s);c.fillStyle=col;c.fill()}
+function burst(c,x,y,a,col,f){c.strokeStyle=col;c.lineWidth=9*f;c.lineCap="round";for(const d of[-.5,0,.5]){const t=a+d,l=d?58:78;c.beginPath();c.moveTo(x+Math.cos(t)*26*f,y+Math.sin(t)*26*f);c.lineTo(x+Math.cos(t)*l*f,y+Math.sin(t)*l*f);c.stroke()}}
+function cover(c,m,x,y,w,h){const q=Math.max(w/m.width,h/m.height),iw=m.width*q,ih=m.height*q;c.save();c.beginPath();c.rect(x,y,w,h);c.clip();c.drawImage(m,x+(w-iw)/2,y+(h-ih)/2,iw,ih);c.restore()}
+function wrapP(c,t,w){const o=[];let l="";for(const wd of t.split(/\s+/).filter(Boolean)){const x=l?l+" "+wd:wd;if(l&&c.measureText(x).width>w){o.push(l);l=wd}else l=x}if(l)o.push(l);return o}
+function lay(c,txt,size,maxW){const sp=size*.28,lines=[[]],W0=[0];
+ for(const ln of txt.split("\n")){const ps=ln.split("**");
+  ps.forEach((s,i)=>{const ws=s.split(/\s+/).filter(Boolean);ws.forEach((w,j)=>{const t={w,b:i%2==1};t.glue=j==0&&i>0&&!/^\s/.test(s)&&!/\s$/.test(ps[i-1]);c.font=`${t.b?800:700} ${size}px ${FB}`;t.m=c.measureText(w).width;
+   const L=lines[lines.length-1],g=L.length&&!t.glue?sp:0,nw=W0[W0.length-1]+g+t.m;
+   if(L.length&&nw>maxW&&!t.glue){lines.push([t]);W0.push(t.m)}else{L.push(t);W0[W0.length-1]=nw}})});
+  lines.push([]);W0.push(0)}
+ lines.pop();W0.pop();return{lines,W0,sp}}
+function bgd(c,W,H,T,v){let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,T.b[0]);g.addColorStop(.5,T.b[1]);g.addColorStop(1,T.b[2]);c.fillStyle=g;c.fillRect(0,0,W,H);
+ g=c.createRadialGradient(W*.85,H*.12,10,W*.85,H*.12,W*.8);g.addColorStop(0,"rgba(255,255,255,.6)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(0,0,W,H);
+ const u=H/1920;c.textAlign="center";c.textBaseline="middle";
+ if(v==1){c.globalAlpha=.16;c.fillStyle="#fff";c.font=`800 ${300*u+100}px ${FH}`;[["A",.16,.38],["B",.84,.5],["1",.22,.74],["2",.8,.22],["C",.55,.66]].forEach(([l,x,y])=>c.fillText(l,W*x,H*y));c.globalAlpha=.6;c.font="110px sans-serif";c.fillStyle="#000";["✏️","📏","🖍️","📐"].forEach((e,i)=>c.fillText(e,i%2?W-70:70,H*(.3+i*.1)));c.globalAlpha=1}
+ else if(v==2){g=c.createRadialGradient(W*.85,H*.2,10,W*.85,H*.2,260);g.addColorStop(0,"rgba(255,230,120,.95)");g.addColorStop(1,"rgba(255,230,120,0)");c.fillStyle=g;c.fillRect(0,0,W,H*.5);
+  c.fillStyle="rgba(255,255,255,.75)";[[.2,.27],[.7,.4]].forEach(([x,y])=>{for(const [dx,dy,r] of[[0,0,60],[70,10,48],[-70,14,44],[30,-30,44]]){c.beginPath();c.arc(W*x+dx,H*y+dy,r,0,7);c.fill()}});
+  [[.2,1.02,.7,.13,"rgba(120,200,130,.6)"],[.85,1.03,.7,.11,"rgba(90,180,120,.6)"]].forEach(([x,y,rx,ry,col])=>{c.fillStyle=col;c.beginPath();c.ellipse(W*x,H*y,W*rx,H*ry,0,0,7);c.fill()});
+  c.font="80px sans-serif";c.fillStyle="#000";["🌼","🌷","🌿","🦋"].forEach((e,i)=>c.fillText(e,W*(.08+i*.28),H*(.9+(i%2)*.03)))}
+ else if(v==3){c.strokeStyle="rgba(255,255,255,.7)";c.lineWidth=5;c.beginPath();c.moveTo(0,H*.2);c.quadraticCurveTo(W/2,H*.27,W,H*.2);c.stroke();const cl=["#ff7aa8","#ffd447","#6bd1ff","#8be28b"];c.globalAlpha=.8;for(let i=0;i<9;i++){const x=W*(i+.5)/9,y=H*.2+Math.sin(i/8*Math.PI)*H*.045+4;c.fillStyle=cl[i%4];c.beginPath();c.moveTo(x-34,y);c.lineTo(x+34,y);c.lineTo(x,y+80);c.fill()}
+  c.globalAlpha=.55;const bc=["#ff9ec7","#9ec5ff","#ffd98a","#9ee6c9"];for(let i=0;i<4;i++){fillRR(c,W-150+(i%2)*40,H*.34+i*H*.07,110,H*.055,10,bc[i]);fillRR(c,10+(i%2)*30,H*.5+i*H*.06,100,H*.045,10,bc[(i+2)%4])}c.globalAlpha=1}
+ else if(v==4){c.globalAlpha=.45;[[.1,.3,170],[.92,.55,230],[.2,.8,200]].forEach(([x,y,r])=>{c.beginPath();c.arc(W*x,H*y,r,0,7);c.fillStyle="#fff";c.fill()});c.globalAlpha=.4;c.fillStyle=T.g;for(let x=40;x<W;x+=90)for(let y=40;y<H;y+=90){if((x*7+y*3)%5==0){c.beginPath();c.arc(x,y,9,0,7);c.fill()}}c.globalAlpha=1}
+ else if(v==5){c.save();c.translate(W/2,H*.62);c.fillStyle="rgba(255,255,255,.18)";for(let i=0;i<14;i++){c.rotate(Math.PI*2/14);c.beginPath();c.moveTo(0,0);c.lineTo(-90,-H);c.lineTo(90,-H);c.fill()}c.restore()}
+ else{c.fillStyle="rgba(255,255,255,.26)";c.fillRect(0,H*.3,190,H*.34);
+  const cols=["#ff9ec7","#9ec5ff","#c7a6ff","#ffd98a","#9ee6c9"];
+  for(let r=0;r<3;r++){const by=H*.3+r*H*.11+H*.1;c.fillStyle="rgba(255,255,255,.5)";c.fillRect(0,by,190,8);c.globalAlpha=.6;for(let i=0;i<5;i++){const bh=(70+(i*17)%30)*u;fillRR(c,10+i*34,by-bh,26,bh,5,cols[(i+r)%5])}c.globalAlpha=1}
+  for(let i=0;i<9;i++){c.save();c.translate(30+(i%2)*26,H*.12+i*H*.035);c.rotate(i%2?.7:-.7);c.globalAlpha=.8;ell(c,0,0,46,20,i%3?"#7cc47a":"#5fae6e");c.restore()}c.globalAlpha=1;
+  c.globalAlpha=.35;c.font="200px sans-serif";c.fillStyle="#000";c.fillText("🛒",W-120,H*.43);c.globalAlpha=1}
+ for(let i=0;i<8;i++){const x=(i*397)%W,y=(i*251)%(H*.7);g=c.createRadialGradient(x,y,0,x,y,60+i%3*20);g.addColorStop(0,"rgba(255,255,255,.35)");g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(x-100,y-100,200,200)}}
+function person(c,o,T){const{x,y,s,g,m}=o;c.save();c.translate(x,y);c.scale(s,s);
+ const skin=V.real?"#ecbfa2":"#ffdcc6",sk2=V.real?"#d39a7c":"#f3b595",hair=g=="girl"?"#6b3f2a":"#3b2a24",hood=g=="girl"?T.g:T.bo;
+ fillRR(c,-215,150,430,540,130,LG(c,0,150,0,690,hood,shade(hood,-40)));
+ fillRR(c,-42,90,84,100,30,sk2);
+ ell(c,0,172,118,50,shade(hood,-22));ell(c,0,165,70,28,sk2);
+ if(g=="boy"){c.beginPath();c.moveTo(-60,172);c.lineTo(60,172);c.lineTo(0,270);c.closePath();c.fillStyle="#fff";F(c,-60,172,120,100)}
+ else{c.strokeStyle="#f3e4ff";c.lineWidth=22;c.lineCap="round";c.beginPath();c.ellipse(0,178,128,62,0,.12,Math.PI-.12);c.stroke();circ(c,-126,196,38,"#f0dcfb");circ(c,126,196,38,"#f0dcfb");circ(c,-126,196,20,"#d8bff0");circ(c,126,196,20,"#d8bff0");
+  c.strokeStyle="#fff";c.lineWidth=7;for(const sx of[-1,1]){c.beginPath();c.moveTo(sx*34,240);c.lineTo(sx*40,300);c.stroke()}}
+ if(m=="bingung"&&g=="girl"){c.strokeStyle=hood;c.lineWidth=86;c.lineCap="round";for(const sx of[-1,1]){c.beginPath();c.moveTo(sx*185,300);c.lineTo(sx*92,170);c.stroke()}}
+ c.save();if(V.kw){c.translate(0,50);c.scale(1.16,1.16);c.translate(0,-50)}
+ if(g=="girl"){ell(c,0,-30,168,160,hair);circ(c,-88,-188,68,hair)}
+ circ(c,-150,25,24,skin);circ(c,150,25,24,skin);
+ const hg=c.createRadialGradient(-40,-40,20,0,0,180);hg.addColorStop(0,V.real?"#f6d3bb":"#ffe6d6");hg.addColorStop(1,V.real?"#d9a183":"#f6bfa3");ell(c,0,0,150,140,FL?"#fbd3b8":hg);
+ c.fillStyle=hair;c.beginPath();
+ if(g=="girl"){c.moveTo(-158,30);c.bezierCurveTo(-170,-130,-80,-180,0,-176);c.bezierCurveTo(90,-180,170,-130,158,30);c.quadraticCurveTo(140,-50,100,-70);c.quadraticCurveTo(60,-20,10,-62);c.quadraticCurveTo(-40,-20,-70,-78);c.quadraticCurveTo(-130,-40,-158,30)}
+ else{c.moveTo(-158,20);c.bezierCurveTo(-200,-110,-100,-200,0,-185);c.bezierCurveTo(100,-205,205,-110,158,20);c.quadraticCurveTo(150,-45,112,-62);c.quadraticCurveTo(70,-110,15,-56);c.quadraticCurveTo(-30,-112,-80,-50);c.quadraticCurveTo(-120,-60,-158,20)}
+ F(c,-200,-200,400,240);
+ if(V.p3d){c.strokeStyle="rgba(255,255,255,.2)";c.lineWidth=6;c.lineCap="round";for(let k=-3;k<=3;k++){c.beginPath();c.moveTo(k*30,-150);c.quadraticCurveTo(k*38+10,-110,k*34,-62);c.stroke()}}
+ if(V.gloss){c.save();c.globalAlpha=.3;ell(c,-55,-62,70,34,"#fff");c.restore();c.strokeStyle="rgba(255,255,255,.25)";c.lineWidth=16;c.lineCap="round";c.beginPath();c.arc(0,-40,130,Math.PI*1.2,Math.PI*1.62);c.stroke()}
+ if(g=="girl")spark(c,-108,-86,28,"#ff6fae");
+ const ey=22,ex=58,ek=V.eye;
+ if(m=="senang"&&ek!="btn"){c.lineWidth=V.real?7:11;c.lineCap="round";c.strokeStyle="#3b2430";for(const sx of[-1,1]){c.beginPath();c.arc(sx*ex,ey+10,26,Math.PI*1.12,Math.PI*1.88);c.stroke()}}
+ else if(ek=="btn"){for(const sx of[-1,1]){const X=sx*ex,Y=ey;circ(c,X,Y,m=="kaget"?32:27,"#3b2a24");[[-8,-8],[8,-8],[-8,8],[8,8]].forEach(([a,b])=>circ(c,X+a,Y+b,3.5,"#8a7468"));if(m=="senang"){c.strokeStyle="#fff";c.lineWidth=5;c.beginPath();c.arc(X,Y,18,Math.PI*1.1,Math.PI*1.9);c.stroke()}}}
+ else if(ek=="pix"){const k=m=="kaget";for(const sx of[-1,1]){const X=sx*ex,b=k?1.12:1,dx=m=="bingung"?8:0,dy=m=="bingung"?-8:0;ell(c,X,ey,40*b,48*b,"#fff");
+   const ig=c.createRadialGradient(X+dx-6,ey+dy-10,2,X+dx,ey+dy,34);ig.addColorStop(0,"#b07a4e");ig.addColorStop(.6,"#6b3f24");ig.addColorStop(1,"#2e1a10");
+   c.beginPath();c.ellipse(X+dx,ey+dy,k?24:30,k?28:36,0,0,7);c.fillStyle=ig;c.fill();circ(c,X+dx,ey+dy,k?10:14,"#120a07");circ(c,X+dx-11,ey+dy-14,11,"rgba(255,255,255,.95)");circ(c,X+dx+10,ey+dy+14,5,"rgba(255,255,255,.7)");
+   c.strokeStyle="#2a1713";c.lineWidth=9;c.lineCap="round";c.beginPath();c.arc(X,ey+4,41*b,Math.PI*1.08,Math.PI*1.92);c.stroke();if(g=="girl"){c.lineWidth=6;c.beginPath();c.moveTo(X+sx*38*b,ey-6);c.lineTo(X+sx*56*b,ey-20);c.stroke()}}}
+ else if(ek=="real"){const k=m=="kaget",ry=k?24:19;for(const sx of[-1,1]){const X=sx*ex,dx=m=="bingung"?5:0;
+   c.beginPath();c.ellipse(X,ey,36,ry,0,0,7);c.fillStyle="#f6f1ee";c.fill();
+   c.save();c.clip();c.beginPath();c.arc(X+dx,ey,k?15:17,0,7);c.fillStyle="#6a4a30";c.fill();c.beginPath();c.arc(X+dx,ey,9,0,7);c.fillStyle="#150d0a";c.fill();c.beginPath();c.arc(X+dx-5,ey-6,4.5,0,7);c.fillStyle="#fff";c.fill();c.restore();
+   c.strokeStyle="#2a1a14";c.lineWidth=5;c.lineCap="round";c.beginPath();c.ellipse(X,ey,36,ry,0,Math.PI*1.04,Math.PI*1.96);c.stroke();
+   c.lineWidth=3;c.strokeStyle="rgba(120,70,60,.6)";c.beginPath();c.ellipse(X,ey+2,36,ry,0,.1,Math.PI-.1);c.stroke()}}
+ else if(ek=="cart"){const k=m=="kaget";for(const sx of[-1,1]){const X=sx*ex,dx=m=="bingung"?8:0,dy=m=="bingung"?-6:0;ell(c,X,ey,k?36:32,k?44:40,"#fff");ell(c,X+dx,ey+dy,k?10:13,k?14:18,"#1b1b2b");circ(c,X+dx-4,ey+dy-7,4.5,"#fff")}}
+ else if(V.kw||V.line){const k=m=="kaget",kw=V.kw;for(const sx of[-1,1]){const rx=kw?(k?24:22):(k?15:13),ry=kw?(k?30:28):(k?20:19),dx=m=="bingung"?6:0,dy=m=="bingung"?-6:0,X=sx*(kw?64:ex)+dx;ell(c,X,ey+dy,rx,ry,"#2a1713");circ(c,X-6,ey+dy-8,kw?8:5,"#fff");if(kw)circ(c,X+7,ey+dy+9,4,"#fff")}}
+ else{const k=m=="kaget";for(const sx of[-1,1]){const b=k?1.15:1;ell(c,sx*ex,ey,36*b,42*b,"#5a3a30");ell(c,sx*ex,ey,33*b,39*b,"#fff");const dx=m=="bingung"?10:0,dy=m=="bingung"?-8:0;
+  ell(c,sx*ex+dx,ey+dy,k?15:24,k?18:30,"#7a4a32");ell(c,sx*ex+dx,ey+dy,k?8:13,k?10:17,"#2a1713");circ(c,sx*ex+dx-8,ey+dy-12,8,"#fff")}}
+ c.strokeStyle=hair;c.lineWidth=V.real?6:(V.kw||V.line)?8:12;c.lineCap="round";
+ for(const sx of[-1,1]){c.beginPath();
+  if(m=="bingung"){c.moveTo(sx*98,-20);c.lineTo(sx*34,-46)}
+  else if(m=="kaget"){c.moveTo(sx*92,-42);c.quadraticCurveTo(sx*62,-74,sx*30,-50)}
+  else{c.moveTo(sx*92,-30);c.quadraticCurveTo(sx*62,-56,sx*30,-36)}c.stroke()}
+ {const L0=LN;LN=0;for(const sx of[-1,1]){if(V.kw)ell(c,sx*100,80,34,20,"rgba(255,110,150,.55)");else if(V.line)ell(c,sx*98,76,34,26,"rgba(255,130,120,.8)");else ell(c,sx*98,74,28,16,"rgba(255,110,140,.35)")}LN=L0}
+ if(!V.kw){c.strokeStyle=V.real?"rgba(150,90,70,.75)":"#e39b7f";c.lineWidth=V.real?7:5;c.beginPath();c.moveTo(-8,58);c.quadraticCurveTo(0,V.real?74:70,10,58);c.stroke()}
+ c.strokeStyle="#9a4a4a";c.lineWidth=8;
+ if(V.real){c.lineCap="round";if(m=="senang"){c.beginPath();c.moveTo(-34,88);c.quadraticCurveTo(0,116,34,88);c.quadraticCurveTo(0,96,-34,88);c.fillStyle="#fff";c.fill();c.strokeStyle="#b3566a";c.lineWidth=7;c.beginPath();c.moveTo(-36,88);c.quadraticCurveTo(0,120,36,88);c.stroke()}else if(m=="kaget"){ell(c,0,102,16,20,"#6a2030")}else{c.strokeStyle="#b3566a";c.lineWidth=9;c.beginPath();c.moveTo(-26,96);c.quadraticCurveTo(0,100,26,96);c.stroke()}}
+ else if(m=="bingung"){c.beginPath();c.moveTo(-24,98);c.quadraticCurveTo(0,84,24,98);c.stroke()}
+ else if(m=="senang"){const k=V.kw?.55:1;c.beginPath();c.moveTo(-36*k,86);c.quadraticCurveTo(0,86+56*k,36*k,86);c.closePath();c.fillStyle="#8a2f3c";c.fill();{const L0=LN;LN=0;ell(c,0,112-(V.kw?14:0),15*k,8*k,"#ff8a9a");LN=L0}}
+ else ell(c,0,102,16,22,"#7a2a36");
+ if(m=="bingung"&&g=="girl"){for(const sx of[-1,1]){ell(c,sx*74,146,54,42,skin);c.strokeStyle=sk2;c.lineWidth=5;for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(sx*(60+k*20),126);c.lineTo(sx*(60+k*20),150);c.stroke()}}}
+ if(m=="bingung"&&g=="boy"){c.strokeStyle=hood;c.lineWidth=88;c.lineCap="round";c.lineJoin="round";c.beginPath();c.moveTo(190,330);c.lineTo(180,60);c.lineTo(138,-100);c.stroke();ell(c,122,-140,56,50,skin);c.strokeStyle=sk2;c.lineWidth=5;for(let k=-1;k<=2;k++){c.beginPath();c.moveTo(92+k*24,-172);c.lineTo(96+k*24,-148);c.stroke()}}
+ c.restore();c.restore()}
+function lapt(c,T){c.fillStyle=LG(c,0,500,0,770,"#d7d2e6","#aaa3c0");c.beginPath();c.moveTo(340,520);c.lineTo(770,520);c.quadraticCurveTo(790,520,795,545);c.lineTo(820,745);c.lineTo(290,745);c.lineTo(315,545);c.quadraticCurveTo(320,520,340,520);F(c,290,520,530,225);
+ fillRR(c,250,738,610,38,19,"#e7e3f1");circ(c,555,628,72,"#fff");shop(c,500,572,110,T.p);
+ c.save();c.translate(745,500);c.rotate(.18);fillRR(c,-32,-32,68,68,6,"#ffe36e");c.restore();c.save();c.translate(690,490);c.rotate(-.15);fillRR(c,-32,-32,68,68,6,"#ffb3d1");c.restore()}
+function props(c){fillRR(c,885,650,118,150,24,"#ffc7dc");fillRR(c,880,640,128,30,15,"#fff");c.strokeStyle="#ff8fb6";c.lineWidth=12;c.lineCap="round";c.beginPath();c.moveTo(955,640);c.lineTo(992,560);c.stroke();
+ c.fillStyle="#fff";c.font="800 60px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("♥",944,725);
+ fillRR(c,60,730,200,36,8,"#ff9ec7");fillRR(c,80,694,170,36,8,"#9ec5ff");fillRR(c,70,658,180,36,8,"#c7a6ff");
+ fillRR(c,820,790,230,40,10,"#fff");fillRR(c,840,798,150,8,4,"#e5ddf7")}
+function scene(c,i,x,y,w,h,T){LN=V.line;FL=V.flat;ON=1;try{scene0(c,i,x,y,w,h,T)}finally{LN=0;FL=0;ON=0}}
+function scene0(c,i,x,y,w,h,T){const d=SCN[i];if(d.k=="none"||h<150)return;const s=Math.min(w/1080,h/860),k=d.k,m=d.m;
+ c.save();c.translate(x+w/2-540*s,y+h-860*s);c.scale(s,s);
+ if(k=="obj"){const L0=LN;LN=0;ell(c,540,790,340,34,"rgba(60,30,120,.13)");LN=L0;OBJ[d.o](c,T);c.restore();return}
+ if(k=="duo"){person(c,{x:735,y:262,s:.95,g:"boy",m},T);person(c,{x:300,y:335,s:1,g:"girl",m},T)}
+ else if(k=="girl")person(c,{x:540,y:315,s:1.1,g:"girl",m},T);
+ else if(k=="boy")person(c,{x:540,y:315,s:1.1,g:"boy",m},T);
+ fillRR(c,-60,768,1200,300,0,LG(c,0,768,0,900,"#f8e6ee","#e9cbdc"));fillRR(c,-60,764,1200,10,5,"rgba(255,255,255,.85)");
+ if(k=="lap"){c.save();c.translate(555,770);c.scale(1.25,1.25);c.translate(-555,-770);lapt(c,T);c.restore();spark(c,250,330,44,"#ffd447");spark(c,860,260,56,"#fff");spark(c,780,420,30,"#ffd447");c.font="190px sans-serif";c.textAlign="center";c.textBaseline="middle";c.fillText("🛍️",540,280)}
+ else lapt(c,T);
+ props(c);
+ c.textAlign="center";c.textBaseline="middle";
+ if(m=="bingung"){const q=k=="duo";c.fillStyle=T.p;c.font=`800 120px ${FH}`;c.save();c.translate(q?505:800,q?150:170);c.rotate(-.12);c.fillText("??",0,0);c.restore();
+  const sx=q?735:300,sy=q?20:110;c.strokeStyle=T.p;c.lineWidth=8;c.lineCap="round";c.beginPath();for(let a=0;a<12;a+=.2){const r=4+a*3.4;c.lineTo(sx+Math.cos(a)*r*1.3,sy+Math.sin(a)*r*.7)}c.stroke()}
+ if(m=="kaget"){c.fillStyle=T.p;c.font=`800 130px ${FH}`;c.save();c.translate(k=="duo"?505:800,160);c.rotate(.1);c.fillText("!!",0,0);c.restore()}
+ if(m=="senang"&&k!="lap"){spark(c,k=="duo"?505:790,150,46,"#ffd447");spark(c,k=="duo"?560:850,230,26,"#fff");spark(c,k=="duo"?60:250,150,34,"#fff");spark(c,980,200,40,"#ffd447")}
+ c.restore()}
+const em=(c,e,x,y,s)=>{c.font=`${s}px sans-serif`;c.textAlign="center";c.textBaseline="middle";c.fillStyle="#000";c.fillText(e,x,y)};
+const tx=(c,t,x,y,s,col)=>{c.font=`800 ${s}px ${FH}`;c.textAlign="center";c.textBaseline="middle";c.fillStyle=col;c.fillText(t,x,y)};
+const OBJ={
+ws(c,T){c.save();c.translate(540,430);c.rotate(-.06);fillRR(c,-250,-340,500,650,26,"#fff");fillRR(c,-200,-290,400,64,32,T.p);
+ for(let i=0;i<4;i++){const x=i%2?15:-205,y=i<2?-180:25;c.save();c.setLineDash([16,10]);rr(c,x,y,190,170,24);c.lineWidth=6;c.strokeStyle=T.p;c.stroke();c.restore();em(c,["🍎","🐥","🌈","⭐"][i],x+95,y+88,100)}c.restore();
+ em(c,"✂️",800,640,150);em(c,"🖍️",250,650,120);em(c,"✏️",850,230,110);spark(c,230,230,40,"#ffd447");spark(c,880,420,30,"#fff")},
+book(c,T){c.save();c.translate(540,440);c.rotate(-.1);fillRR(c,-190,-290,380,540,22,T.g);c.restore();
+ c.save();c.translate(540,440);c.rotate(.05);fillRR(c,-190,-300,380,560,22,T.p);fillRR(c,-190,-300,44,560,18,"rgba(0,0,0,.18)");circ(c,20,-130,100,"#fff");em(c,"📖",20,-130,110);fillRR(c,-90,20,220,26,13,"#fff");fillRR(c,-90,70,150,26,13,"rgba(255,255,255,.7)");fillRR(c,-90,120,190,26,13,"rgba(255,255,255,.5)");c.restore();
+ em(c,"✨",830,230,110);em(c,"💡",250,260,110);spark(c,860,620,36,"#ffd447")},
+phone(c,T){fillRR(c,380,110,320,640,56,"#2d2d3a");fillRR(c,398,128,284,604,44,"#fff");fillRR(c,470,140,140,26,13,"#2d2d3a");
+ [T.p,T.g,T.hl,T.bo,"#ff9ec7","#7ee0b8"].forEach((x,i)=>fillRR(c,420+(i%3)*90,200+Math.floor(i/3)*90,74,74,22,x));
+ fillRR(c,420,400,240,66,33,T.p);fillRR(c,420,490,240,38,12,"#eee");fillRR(c,420,545,180,38,12,"#eee");fillRR(c,420,600,210,38,12,"#eee");
+ c.save();c.translate(800,260);c.rotate(.1);fillRR(c,-110,-45,240,90,30,"#fff");c.restore();em(c,"🔔",830,260,70);em(c,"❤️",300,320,90);em(c,"⭐",840,520,90);spark(c,260,560,34,"#ffd447")},
+shopLap(c,T){fillRR(c,190,170,700,460,34,"#2d2d3a");fillRR(c,214,194,652,412,16,"#fff");fillRR(c,214,194,652,62,16,T.p);shop(c,236,204,44,"#fff");fillRR(c,300,214,260,22,11,"rgba(255,255,255,.7)");
+ for(let i=0;i<3;i++){const x=240+i*204;fillRR(c,x,284,184,200,18,T.ch[i]);em(c,["📄","📚","🧩"][i],x+92,360,84);fillRR(c,x+20,430,100,16,8,"#d9d2ee");fillRR(c,x+20,458,70,14,7,"#e8e3f6")}
+ fillRR(c,240,510,184,56,28,T.p);fillRR(c,444,510,184,56,28,T.hl);fillRR(c,110,630,860,38,19,"#d7d2e6");fillRR(c,420,630,240,16,8,"#b9b2cf");
+ em(c,"🛒",890,170,130);em(c,"💳",170,200,100);spark(c,950,340,34,"#ffd447")},
+printer(c,T){fillRR(c,330,160,420,300,16,"#fff");for(let i=0;i<4;i++)fillRR(c,370,200+i*52,[340,260,300,200][i],24,12,i%2?T.g:T.p);
+ fillRR(c,200,420,680,260,50,"#2d2d3a");fillRR(c,260,500,560,26,13,"rgba(0,0,0,.4)");circ(c,820,470,16,"#4ade80");
+ fillRR(c,340,560,400,230,14,"#fff");fillRR(c,370,590,340,30,15,T.hl);em(c,"🌈",540,700,100);em(c,"⭐",230,250,100);em(c,"🎨",870,250,110)},
+gift(c,T){fillRR(c,330,430,420,320,30,T.p);fillRR(c,290,340,500,110,26,shade(T.p,25));fillRR(c,505,340,70,410,8,T.hl);
+ for(const r of[-.5,.5]){c.save();c.translate(540,330);c.rotate(r);ell(c,r<0?-70:70,-20,80,48,T.hl);c.restore()}circ(c,540,330,34,T.hl);
+ em(c,"🎉",250,260,140);em(c,"🎊",840,250,130);em(c,"⭐",850,560,90);em(c,"✨",230,540,90)},
+chart(c,T){fillRR(c,190,230,700,500,44,"#fff");[120,190,260,340,420].forEach((v,i)=>fillRR(c,250+i*120,690-v,84,v,18,i%2?T.g:T.p));
+ c.strokeStyle=T.hl;c.lineWidth=16;c.lineCap="round";c.lineJoin="round";c.beginPath();c.moveTo(250,560);c.lineTo(400,470);c.lineTo(540,500);c.lineTo(700,340);c.lineTo(830,260);c.stroke();
+ em(c,"🚀",880,190,170);em(c,"💰",230,200,120);em(c,"🪙",920,580,90);spark(c,200,130,34,"#ffd447")},
+chat(c,T){fillRR(c,380,100,320,660,56,"#2d2d3a");fillRR(c,398,118,284,624,44,"#e8f6ee");fillRR(c,398,118,284,80,44,"#1fa855");
+ fillRR(c,418,230,170,64,22,"#fff");fillRR(c,418,310,130,64,22,"#fff");fillRR(c,490,400,172,64,22,"#b9f0cf");fillRR(c,520,480,142,64,22,"#b9f0cf");fillRR(c,418,570,190,64,22,"#fff");
+ em(c,"💬",290,300,130);em(c,"😍",810,300,110);em(c,"🛍️",800,570,110);spark(c,280,580,34,"#ffd447")},
+mega(c,T){c.save();c.translate(520,430);c.rotate(-.15);c.beginPath();c.moveTo(-250,-60);c.lineTo(180,-230);c.lineTo(180,230);c.lineTo(-250,60);c.closePath();c.fillStyle=T.p;F(c,-250,-230,430,460);fillRR(c,-310,-90,120,180,36,T.hl);fillRR(c,-200,60,70,170,22,shade(T.p,-25));ell(c,200,0,50,230,T.hl);
+ c.strokeStyle=T.p;c.lineWidth=18;c.lineCap="round";for(let k=1;k<=3;k++){c.beginPath();c.arc(230,0,70+k*55,-.7,.7);c.stroke()}c.restore();
+ c.save();c.translate(790,650);c.rotate(.12);fillRR(c,-130,-60,260,120,30,"#fff");tx(c,"PROMO",0,3,64,T.p);c.restore();em(c,"🔥",260,200,130);em(c,"🏷️",250,660,120);spark(c,880,200,40,"#ffd447")},
+clip(c,T){fillRR(c,300,150,480,620,40,"#c99a6b");fillRR(c,330,200,420,540,20,"#fff");fillRR(c,430,120,220,70,24,"#9aa3b5");
+ for(let i=0;i<4;i++){const y=250+i*120;circ(c,380,y+28,32,i<3?"#4ade80":"#e5ddf7");if(i<3){c.strokeStyle="#fff";c.lineWidth=10;c.lineCap="round";c.beginPath();c.moveTo(366,y+28);c.lineTo(378,y+42);c.lineTo(398,y+14);c.stroke()}fillRR(c,440,y+10,[250,200,230,170][i],36,18,i%2?T.g:T.ch[1])}
+ em(c,"✏️",830,640,150);em(c,"⭐",240,260,100);spark(c,860,260,36,"#ffd447")},
+bulb(c,T){c.strokeStyle="#ffd447";c.lineWidth=18;c.lineCap="round";for(let k=0;k<9;k++){const a=-Math.PI+k*Math.PI/8;c.beginPath();c.moveTo(540+Math.cos(a)*250,380+Math.sin(a)*250);c.lineTo(540+Math.cos(a)*320,380+Math.sin(a)*320);c.stroke()}
+ circ(c,540,400,190,"#fff3b0");fillRR(c,470,560,140,100,22,"#b9b2cf");fillRR(c,490,670,100,40,18,"#9aa3b5");
+ c.strokeStyle="#ff9f1c";c.lineWidth=10;c.beginPath();c.moveTo(490,470);c.lineTo(520,400);c.lineTo(560,440);c.lineTo(590,380);c.stroke();
+ em(c,"📈",230,620,110);em(c,"🎯",860,620,110);em(c,"✨",860,240,100)},
+trophy(c,T){c.strokeStyle=T.hl;c.lineWidth=28;for(const sx of[-1,1]){c.beginPath();c.arc(540+sx*180,300,66,0,7);c.stroke()}
+ c.beginPath();c.moveTo(380,190);c.lineTo(700,190);c.quadraticCurveTo(700,500,540,540);c.quadraticCurveTo(380,500,380,190);c.fillStyle=T.hl;F(c,380,190,320,350);
+ fillRR(c,495,530,90,100,10,shade(T.hl,-20));fillRR(c,390,625,300,70,22,shade(T.hl,-45));
+ em(c,"⭐",540,340,130);em(c,"⭐⭐⭐⭐⭐",540,775,84);em(c,"👏",880,250,120);em(c,"❤️",220,300,100);spark(c,240,520,36,"#ffd447")},
+cal(c,T){fillRR(c,230,190,620,540,38,"#fff");fillRR(c,230,190,620,120,38,T.p);for(const x of[330,750])fillRR(c,x-12,150,24,80,12,"#9aa3b5");
+ for(let r=0;r<4;r++)for(let k=0;k<7;k++){const n=r*7+k;fillRR(c,258+k*80,340+r*88,60,62,16,n%9==4?T.hl:n==15?T.p:T.ch[(k+r)%3])}
+ em(c,"⏰",860,210,160);em(c,"📌",240,170,100)},
+target(c,T){[290,225,160,95].forEach((r,i)=>circ(c,540,450,r,i%2?"#fff":T.p));circ(c,540,450,38,T.hl);
+ c.strokeStyle="#7a6a50";c.lineWidth=14;c.lineCap="round";c.beginPath();c.moveTo(540,450);c.lineTo(800,190);c.stroke();
+ c.save();c.translate(800,190);c.rotate(-.78);fillRR(c,-10,-40,80,24,12,T.g);fillRR(c,-10,16,80,24,12,T.g);c.restore();
+ em(c,"⭐",880,150,100);em(c,"🏆",230,650,120);spark(c,200,230,36,"#ffd447")},
+shopbag(c,T){c.strokeStyle=shade(T.g,-40);c.lineWidth=22;c.lineCap="round";c.beginPath();c.arc(540,330,100,Math.PI,0);c.stroke();fillRR(c,340,330,400,420,34,T.g);em(c,"❤️",540,520,170);
+ em(c,"🛒",230,600,190);em(c,"🏷️",850,300,130);em(c,"📦",860,620,130);spark(c,250,270,38,"#ffd447")},
+blocks(c,T){c.lineCap="round";["#ff7aa8","#ffd447","#6bd1ff","#8be28b"].forEach((col,i)=>{c.strokeStyle=col;c.lineWidth=34;c.beginPath();c.arc(540,560,330-i*38,Math.PI,0);c.stroke()});
+ [[250,520,"A","#ff7aa8",-.12],[480,480,"B","#6bd1ff",.05],[710,520,"C","#ffd447",.14]].forEach(([x,y,l,col,r])=>{c.save();c.translate(x+100,y+100);c.rotate(r);fillRR(c,-100,-100,200,200,30,col);tx(c,l,0,6,140,"#fff");c.restore()});
+ em(c,"🧸",250,260,130);em(c,"⭐",850,250,100);em(c,"🖍️",890,710,110)},
+video(c,T){c.strokeStyle="#6b6b80";c.lineWidth=14;c.lineCap="round";for(const x of[400,540,680]){c.beginPath();c.moveTo(540,640);c.lineTo(x,790);c.stroke()}
+ fillRR(c,400,150,280,500,40,"#2d2d3a");fillRR(c,416,168,248,464,28,T.g);circ(c,540,380,80,"#fff");c.beginPath();c.moveTo(520,345);c.lineTo(520,415);c.lineTo(580,380);c.closePath();c.fillStyle=T.p;c.fill();
+ em(c,"❤️",250,250,110);em(c,"👍",850,330,110);em(c,"💬",800,570,100);em(c,"🔴",770,170,70);spark(c,240,560,34,"#ffd447")},
+board(c,T){fillRR(c,150,170,780,500,30,"#b07a4f");fillRR(c,178,198,724,444,18,"#2f4f4a");tx(c,"ABC 123",540,340,170,"#fff");c.strokeStyle="rgba(255,255,255,.6)";c.lineWidth=8;c.lineCap="round";c.beginPath();c.moveTo(260,470);c.lineTo(520,470);c.moveTo(260,540);c.lineTo(420,540);c.stroke();
+ fillRR(c,150,670,780,34,12,"#8a5a3a");em(c,"🍎",820,610,110);em(c,"📏",300,630,90);em(c,"✏️",650,630,80);em(c,"🔔",930,150,90)},
+store(c,T){shop(c,290,150,500,T.p);c.save();c.translate(640,520);c.rotate(.08);fillRR(c,-80,-36,160,72,16,"#fff");tx(c,"BUKA",0,3,44,T.p);c.restore();em(c,"🌷",260,660,120);em(c,"🛍️",850,570,140);em(c,"⭐",840,190,100);spark(c,240,260,36,"#ffd447")}};
+const RULES=[[9,/worksheet|lembar kerja|gunting|tempel|lkpd|mewarnai|latihan soal/i],[24,/\babc\b|huruf|angka|balok|paud|\btk\b|balita|calistung|membaca/i],[26,/kelas|guru|sekolah|mengajar|papan tulis|kurikulum|murid|siswa/i],[10,/ebook|e-book|buku|modul|materi|panduan|storybook|dongeng/i],[11,/\bhp\b|aplikasi|\bapp\b|game|android|ponsel|smartphone/i],[12,/toko online|marketplace|website|situs|upload|platform|etalase/i],[27,/toko|warung|bisnis|usaha|umkm|brand|jualan/i],[13,/cetak|print|printer|kertas/i],[14,/bonus|hadiah|kado|gratis|giveaway/i],[15,/cuan|untung|omzet|penghasilan|\buang\b|rupiah|profit|income|modal/i],[16,/\bwa\b|whatsapp|chat|\bdm\b|grup|balas|pesan/i],[17,/diskon|promo|\bsale\b|murah|harga|potongan|flash/i],[18,/langkah|checklist|daftar|tahapan|syarat/i],[19,/\bide\b|solusi|tips|trik|rahasia|inspirasi|tahukah/i],[20,/testimoni|ulasan|review|bintang|terbaik|puas|bukti/i],[21,/jadwal|kalender|deadline|tanggal|bulan|rutin|konsisten|harian/i],[22,/target|tujuan|\bgoal\b|fokus|sasaran|audiens/i],[23,/belanja|beli|order|keranjang|checkout/i],[25,/video|konten|reels|tiktok|\blive\b|kamera|youtube|instagram|sosial media/i],[2,/ternyata|\bwow\b|fakta|mengejutkan|kaget/i],[0,/bingung|masalah|ribet|susah|kesalahan|salah|gagal|pusing|capek/i],[1,/mudah|gampang|siap|\byuk\b|semangat|berhasil|bahagia/i]];
+const POOL=[19,18,11,15,21,22,25,12];
+function pickScene(txt,prev,i,fb){const h=RULES.filter(r=>r[1].test(txt)).map(r=>r[0]).filter(x=>x!=prev);if(h.length)return h[0];
+ const b=fb!=null&&fb!=prev&&i%2==0?fb:POOL[i%POOL.length];return b==prev?POOL[(i+1)%POOL.length]:b}
+function bgGuess(t){return /sekolah|kelas|anak|belajar|guru|\btk\b|paud|worksheet|lkpd|siswa/i.test(t)?1:/jual|toko|bisnis|promo|produk|cuan|usaha|umkm/i.test(t)?3:/alam|taman|liburan|travel|piknik|olahraga|sehat|kebun/i.test(t)?2:0}
+function autoVisual(){const topic=$("topic").value,tb=bgGuess(topic),top=(RULES.find(r=>r[1].test(topic))||[])[0];let prev=-1;
+ st.slides.forEach((sl,i)=>{const txt=[sl.t,sl.n,sl.c].join(" ").replace(/\[\[|\]\]|\*\*/g,"");let sc=pickScene(txt,prev,i,top);if(i==0&&top!=null)sc=top;
+  sl.sc=sc;prev=sc;sl.bg=i%3==2?[4,5][i%2]:tb;sl.ly=i==0?0:i==st.slides.length-1?2:[0,1,0,2][(i-1)%4];sl.img=null})}
+function plan(c,sl,W,H,f){const P=64,o={f,P};let y=st.nav?(36+96+34)*f:60*f;const ts=74*f,iw=W-2*P-100*f;
+ let be="",hl="",af=sl.t||"";const mm=af.match(/^([\s\S]*?)\[\[([\s\S]+?)\]\]([\s\S]*)$/);if(mm){be=mm[1].trim();hl=mm[2].trim();af=mm[3].trim()}
+ c.font=`800 ${ts}px ${FH}`;const L1=be?wrapP(c,be,iw):[],L2=af?wrapP(c,af,iw):[];
+ let hs=ts,pw=0;if(hl){c.font=`800 ${hs}px ${FH}`;pw=c.measureText(hl).width+70*f;const mx=iw+60*f;if(pw>mx){hs*=mx/pw;pw=mx}}
+ const lh=ts*1.12,pH=ts*1.28,pad=46*f,cH=pad*2+(L1.length+L2.length)*lh+(hl?pH+8*f:0);
+ Object.assign(o,{ts,hl,L1,L2,hs,pw,lh,pH,pad,cy:y,cH});y+=cH+30*f;
+ if(sl.n&&sl.n.trim()){const ns=40*f;o.nl=lay(c,sl.n,ns,W-2*P-150*f);o.ns=ns;o.nH=o.nl.lines.length*ns*1.34+64*f;o.ny=y;y+=o.nH+36*f}
+ const ch=(sl.c||"").split("\n").map(s=>s.trim()).filter(Boolean).slice(0,3);
+ if(ch.length){o.ch=ch;o.chH=250*f;o.chy=y;y+=o.chH+50*f}
+ o.sy=y;o.rem=H-y-50*f;return o}
+function draw(cv,sl,idx,q){const[W,H]=R[st.r],T=TH[st.th];V=STY[st.v].f;cv.width=W*q;cv.height=H*q;const c=cv.getContext("2d");c.setTransform(q,0,0,q,0,0);
+ bgd(c,W,H,T,sl.bg|0);const need=!sl.img&&SCN[sl.sc].k!="none";let f=H>1800?1:H>1300?.86:.7,o;
+ for(let k=0;k<10;k++){o=plan(c,sl,W,H,f);if(o.rem>=H*(need?.3:.05)||f<.45)break;f*=.93}
+ f=o.f;const P=o.P,sy=o.sy-30*f,sh=H-sy-20*f;
+ if(sl.img&&sl.full)cover(c,sl.img,0,0,W,H);
+ else if(sl.img){cover(c,sl.img,0,sy,W,H-sy);const g=c.createLinearGradient(0,sy,0,sy+140*f);g.addColorStop(0,hexA(T.b[1],1));g.addColorStop(1,hexA(T.b[1],0));c.fillStyle=g;c.fillRect(0,sy,W,140*f)}
+ else scene(c,sl.sc,0,sy,W,sh,T);
+ if(!sl.img)grain(c,W,H,V.grain);
+ if(!sl.img){if(V.vig){const g=c.createRadialGradient(W/2,H*.6,W*.3,W/2,H*.6,H*.75);g.addColorStop(0,"rgba(20,5,40,0)");g.addColorStop(1,"rgba(20,5,40,"+V.vig+")");c.fillStyle=g;c.fillRect(0,0,W,H)}
+  if(V.cel){c.save();c.globalAlpha=.1;c.fillStyle="#000";for(let y=H*.55,r=0;y<H;y+=26,r++)for(let x=(r%2)*13;x<W;x+=26){c.beginPath();c.arc(x,y,4,0,7);c.fill()}c.restore()}
+  if(V.wc){c.save();c.globalAlpha=.28;[[.2,.5,260,T.g],[.8,.7,320,T.b[0]],[.5,.9,280,T.bo]].forEach(([x,y,r,col])=>{const g=c.createRadialGradient(W*x,H*y,10,W*x,H*y,r);g.addColorStop(0,col);g.addColorStop(1,"rgba(255,255,255,0)");c.fillStyle=g;c.fillRect(0,0,W,H)});c.restore()}
+  if(V.diy){c.save();c.setLineDash([22,14]);c.lineWidth=5;c.strokeStyle="rgba(255,255,255,.9)";rr(c,26,26,W-52,H-52,40);c.stroke();c.restore();
+   [[90,70,-.5],[W-90,70,.5],[90,H-70,.5],[W-90,H-70,-.5]].forEach(([x,y,a])=>{c.save();c.translate(x,y);c.rotate(a);c.fillStyle="rgba(255,225,140,.85)";c.fillRect(-60,-20,120,40);c.restore()})}}
+ c.textBaseline="middle";c.textAlign="left";
+ if(st.nav){const ny=36*f,nh=96*f;c.save();c.shadowColor="rgba(60,30,140,.18)";c.shadowBlur=24*f;c.shadowOffsetY=8*f;fillRR(c,28,ny,W-56,nh,nh/2,"rgba(255,255,255,.78)");c.restore();
+  shop(c,60,ny+nh*.2,nh*.6,T.p);c.fillStyle=T.p;c.font=`800 ${36*f}px ${FH}`;c.fillText(($("brand").value||"TokoKamu").trim(),60+nh*.6+14*f,ny+nh*.52);
+  const its=["Beranda","Fitur","Harga","Kontak"];c.font=`800 ${25*f}px ${FB}`;let x=W-60-44*f-26*f;
+  for(let i=its.length-1;i>=0;i--){const w=c.measureText(its[i]).width;x-=w;if(i==0)fillRR(c,x-18*f,ny+nh*.2,w+36*f,nh*.6,nh*.3,hexA(T.p,.14));c.fillStyle=i?T.ink:T.p;c.fillText(its[i],x,ny+nh*.52);x-=30*f}
+  c.strokeStyle=T.p;c.lineWidth=5*f;c.lineCap="round";for(let k=-1;k<=1;k++){c.beginPath();c.moveTo(W-60-40*f,ny+nh/2+k*13*f);c.lineTo(W-60,ny+nh/2+k*13*f);c.stroke()}}
+ const ly=sl.ly|0,tc=ly==2?"#fff":T.ink;
+ if(ly!=1){c.save();c.shadowColor="rgba(80,40,170,.28)";c.shadowBlur=36*f;c.shadowOffsetY=14*f;if(ly==2)fillRR(c,P,o.cy,W-2*P,o.cH,56*f,lg(c,0,o.cy,0,o.cy+o.cH,shade(T.p,30),shade(T.p,-12)));else cloud(c,P,o.cy,W-2*P,o.cH,46*f,"#fff");c.restore()}
+ burst(c,P+40*f,o.cy+4*f,-2.2,ly==2?"#fff":T.p,f);burst(c,W-P-40*f,o.cy+8*f,-.9,"#ffc933",f);
+ const tl=(s,x,y)=>{if(ly==1){c.save();c.lineJoin="round";c.lineWidth=16*f;c.strokeStyle="rgba(255,255,255,.95)";c.strokeText(s,x,y);c.restore()}c.fillText(s,x,y)};
+ c.textAlign="center";let ty=o.cy+o.pad;c.font=`800 ${o.ts}px ${FH}`;c.fillStyle=tc;
+ for(const l of o.L1){tl(l,W/2,ty+o.lh/2);ty+=o.lh}
+ if(o.hl){const px=W/2-o.pw/2;c.save();if(ly==1){c.shadowColor="rgba(80,40,170,.3)";c.shadowBlur=18*f;c.shadowOffsetY=8*f}fillRR(c,px,ty+4*f,o.pw,o.pH,o.pH/2,ly==2?T.hl:lg(c,px,ty,px,ty+o.pH,shade(T.p,28),T.p));c.restore();c.font=`800 ${o.hs}px ${FH}`;c.fillStyle=ly==2?T.p:T.hl;c.fillText(o.hl,W/2,ty+4*f+o.pH/2);ty+=o.pH+8*f;c.font=`800 ${o.ts}px ${FH}`;c.fillStyle=tc}
+ for(const l of o.L2){tl(l,W/2,ty+o.lh/2);ty+=o.lh}
+ if(o.nl){const cx=W/2,cy=o.ny+o.nH/2;c.save();c.translate(cx,cy);c.rotate(-.018);c.translate(-cx,-cy);
+  c.save();c.shadowColor="rgba(80,40,170,.22)";c.shadowBlur=22*f;c.shadowOffsetY=10*f;torn(c,P+30*f,o.ny,W-2*P-60*f,o.nH,idx+1,"#fff0a0");c.restore();
+  c.textAlign="left";const ns=o.ns,lh=ns*1.34,t0=o.ny+32*f;c.fillStyle="#2a2440";
+  o.nl.lines.forEach((L,li)=>{let x=W/2-o.nl.W0[li]/2;const yy=t0+li*lh+lh/2;L.forEach((t,k)=>{c.font=`${t.b?800:700} ${ns}px ${FB}`;c.fillText(t.w,x,yy);x+=t.m+(L[k+1]&&L[k+1].glue?0:o.nl.sp)})});c.restore()}
+ if(o.ch){const n=o.ch.length,gap=26*f,cw=Math.min(330,(W-2*P-2*gap)/n),tot=n*cw+(n-1)*gap;
+  o.ch.forEach((s,i)=>{const mt=s.match(/^(\S+)\s+([\s\S]+)$/),em=mt?mt[1]:"✨",lb=mt?mt[2]:s,x=(W-tot)/2+i*(cw+gap),y=o.chy;
+   c.save();c.shadowColor="rgba(80,40,170,.2)";c.shadowBlur=24*f;c.shadowOffsetY=10*f;cloud(c,x,y,cw,o.chH,34*f,T.ch[i%3]);c.restore();
+   c.textAlign="center";c.font=`${96*f}px sans-serif`;c.fillStyle="#000";c.fillText(em,x+cw/2,y+o.chH*.4);
+   let fs=40*f;c.font=`800 ${fs}px ${FH}`;const mw=c.measureText(lb).width;if(mw>cw-50*f){fs*=(cw-50*f)/mw;c.font=`800 ${fs}px ${FH}`}c.fillStyle=T.ink;c.fillText(lb,x+cw/2,y+o.chH*.8);
+   circ(c,x+cw/2,y+o.chH+16*f,12*f,T.ch[i%3]);circ(c,x+cw/2+8*f,y+o.chH+38*f,7*f,T.ch[i%3])})}
+ const n=st.slides.length,dw=14*f,aw=40*f,g2=12*f,total=(n-1)*dw+aw+(n-1)*g2;let dx=W/2-total/2;
+ for(let i=0;i<n;i++){const w=i==idx?aw:dw; fillRR(c,dx,H-36*f-dw/2,w,dw,dw/2,i==idx?T.p:"rgba(255,255,255,.85)");dx+=w+g2}
+ if(st.swipe!==0){const last=idx==n-1;
+  if(!last){const cy=H*.52;c.save();c.shadowColor="rgba(40,20,100,.3)";c.shadowBlur=18*f;c.shadowOffsetY=6*f;c.beginPath();c.arc(W+14*f,cy,78*f,0,7);c.fillStyle="rgba(255,255,255,.94)";c.fill();c.restore();
+   c.strokeStyle=T.p;c.lineWidth=11*f;c.lineCap="round";c.lineJoin="round";c.beginPath();c.moveTo(W-46*f,cy-26*f);c.lineTo(W-20*f,cy);c.lineTo(W-46*f,cy+26*f);c.stroke()}
+  const lb=last?"♥ Simpan & bagikan":"Geser  ›";c.font=`800 ${28*f}px ${FB}`;c.textAlign="center";c.textBaseline="middle";const pw=c.measureText(lb).width+56*f,ph=56*f,px=W-P-pw,py=H-36*f-ph/2;
+  fillRR(c,px,py,pw,ph,ph/2,T.p);c.fillStyle="#fff";c.fillText(lb,px+pw/2,py+ph/2+f)}}
+function render(){const g=$("stage");g.textContent="";st.slides.forEach((sl,i)=>{const cv=document.createElement("canvas");draw(cv,sl,i,.5);g.appendChild(cv)});go(st.i,false);save()}
+function redrawOne(){draw($("stage").children[st.i],st.slides[st.i],st.i,.5);save()}
+function fill(){const sl=st.slides[st.i];$("ft").value=sl.t;$("fn").value=sl.n;$("fc").value=sl.c;$("fip").value=sl.ip||"";
+ chips("scs",SC,sl.sc,v=>{sl.sc=v;sl.img=null;redrawOne()});chips("bgs",BGN,sl.bg|0,v=>{sl.bg=v;redrawOne()});chips("lys",LYN,sl.ly|0,v=>{sl.ly=v;redrawOne()});
+ chips("fits",["Gambar di bagian bawah","Gambar jadi latar penuh"],sl.full,v=>{sl.full=v;redrawOne()});$("pos").textContent=`Slide ${st.i+1} / ${st.slides.length}`}
+function go(i,sm=true){st.i=Math.max(0,Math.min(i,st.slides.length-1));const g=$("stage");g.scrollTo({left:st.i*(g.clientWidth+12),behavior:sm?"smooth":"auto"});fill()}
+function chips(id,list,cur,cb,sw){const e=$(id);e.textContent="";list.forEach((n,i)=>{const b=document.createElement("button");b.className="chip"+(i==cur?" on":"");if(sw){const d=document.createElement("span");d.className="sw";d.style.background=`linear-gradient(135deg,${sw[i][0]} 50%,${sw[i][1]} 50%)`;b.appendChild(d)}b.append(n);b.onclick=()=>{[...e.children].forEach(x=>x.classList.toggle("on",x==b));cb(i)};e.appendChild(b)})}
+function save(){try{localStorage.setItem("studioKartun",JSON.stringify({sv:2,swipe:st.swipe,aud:$("aud").value,facts:$("facts").value,cta:$("cta").value,tone:st.tone,v:st.v,th:st.th,r:st.r,k:st.k,i:st.i,nav:st.nav,brand:$("brand").value,topic:$("topic").value,cap:$("cap").value,slides:st.slides.map(({img,...r})=>r)}))}catch(e){}}
+const TPL=[
+T=>({h:[`Lagi cari [[${T}]]? 👀`,"Yang **praktis**, **menarik**, dan langsung bisa dipakai?","✅ Praktis\n🎨 Menarik\n⚡ Siap pakai"],
+ m:[[`Kenalan sama [[${T}]]`,"Dibuat supaya kamu **hemat waktu** tapi hasilnya tetap bagus.","⏱️ Hemat waktu\n✨ Hasil bagus\n💛 Mudah dipakai"],
+ ["Kamu dapat [[apa aja]]?","Tulis isi produkmu: **jenis file, jumlah halaman,** dan format yang didapat.","📄 File\n🖨️ Bisa dicetak\n📱 Buka di HP"],
+ ["Kenapa harus [[pilih ini]]?","Karena **jelas manfaatnya**, rapi, dan bisa dipakai berulang kali.","🎯 Tepat sasaran\n🔁 Berulang\n💰 Hemat"],
+ ["Cocok untuk [[siapa]]?","Sebutkan target pembelimu: **guru, orang tua, atau pemula.**","👩‍🏫 Guru\n👨‍👩‍👧 Orang tua\n🌱 Pemula"],
+ ["Cara [[pakainya]] gampang","**Beli**, download, lalu **langsung pakai**. Nggak perlu ribet.","🛒 Beli\n⬇️ Download\n🎉 Pakai"],
+ ["Ada [[bonus]] juga! 🎁","Tulis bonus atau promo yang kamu tawarkan di sini.","🎁 Bonus\n🏷️ Promo\n⏰ Terbatas"],
+ ["Kata mereka [[puas banget]] ⭐","Tempel **testimoni asli** dari pembelimu di sini.","⭐ Bagus\n💬 Testimoni\n❤️ Suka"],
+ ["Yang sering [[ditanyakan]] 🤔","Jawab **pertanyaan umum**: cara bayar, cara terima file, dan bantuan.","💳 Bayar\n📥 Terima file\n🔧 Bantuan"]],
+ z:[`Mau [[${T}]]? Order sekarang! 🚀`,"**Klik link di bio** atau **komen MAU**, nanti aku kirim detailnya.","💬 Komen\n🔗 Link bio\n💾 Simpan"]}),
+T=>({h:[`Tahukah kamu tentang [[${T}]]? 🤔`,"Banyak yang **belum tahu**, padahal ini penting banget.","❓ Apa itu\n🧠 Kenapa\n🛠️ Caranya"],
+ m:[[`Apa itu [[${T}]]?`,"Jelaskan dengan **bahasa sederhana**: definisi singkat dalam 1–2 kalimat.","📘 Definisi\n🔍 Singkat\n✅ Jelas"],
+ ["Kenapa [[penting]]?","Sebutkan **manfaat utamanya** supaya pembaca paham alasannya.","💡 Manfaat\n⏱️ Efisien\n🎯 Tepat"],
+ ["[[3 hal]] yang perlu kamu tahu","Tulis **tiga poin inti** yang paling berguna untuk pembaca.","1️⃣ Poin 1\n2️⃣ Poin 2\n3️⃣ Poin 3"],
+ ["Contoh [[sederhana]]","Beri **satu contoh nyata** yang gampang dibayangkan.","📌 Contoh\n👀 Nyata\n✨ Mudah"],
+ ["Kesalahan yang [[sering terjadi]]","Ingatkan **kesalahan umum** dan cara menghindarinya.","❌ Salah\n⚠️ Hati-hati\n✅ Benar"],
+ ["Cara [[mulai]] dari nol","Urutkan langkahnya: **mulai dari yang paling mudah.**","1️⃣ Siapin\n2️⃣ Coba\n3️⃣ Evaluasi"],
+ ["Alat bantu yang [[berguna]]","Sebutkan **alat atau sumber belajar** yang membantu.","🧰 Alat\n📚 Sumber\n👥 Komunitas"],
+ ["[[Rangkuman]] singkat","Ringkas **inti materi** dalam satu kalimat yang mudah diingat.","📝 Ringkas\n🧠 Ingat\n🔁 Ulangi"]],
+ z:["Simpan dan [[bagikan]] ya! 💾","**Simpan** biar nggak lupa, **kirim** ke temanmu yang butuh.","💾 Simpan\n📤 Bagikan\n💬 Komen"]}),
+T=>({h:[`[[5 tips]] ${T} biar hasilnya maksimal ✨`,"Gampang dipraktikkan, cocok untuk **pemula** sekalipun.","⚡ Praktis\n🎯 Efektif\n🌱 Pemula"],
+ m:[["Tips 1: [[Tentukan tujuan]]","Tahu dulu **mau capai apa**, biar langkahmu nggak melenceng.","🎯 Tujuan\n📝 Catat\n⏰ Waktu"],
+ ["Tips 2: [[Mulai sederhana]]","Jangan langsung rumit. **Satu langkah kecil** lebih baik daripada menunda.","🪜 Bertahap\n✅ Sederhana\n🚀 Mulai"],
+ ["Tips 3: [[Konsisten]]","**Sedikit tapi rutin** mengalahkan banyak tapi jarang.","📅 Rutin\n🔁 Ulangi\n💪 Stabil"],
+ ["Tips 4: [[Minta masukan]]","Tanya orang lain, **masukan jujur** bikin hasilmu naik level.","💬 Tanya\n👂 Dengar\n📈 Naik"],
+ ["Tips 5: [[Evaluasi]]","Cek apa yang **berhasil dan belum**, lalu perbaiki.","🔍 Cek\n🛠️ Perbaiki\n⭐ Hasil"],
+ ["Hindari [[kesalahan]] ini! 😱","Jangan **asal ikut-ikutan** dan jangan lupa cek ulang hasilnya.","❌ Asal\n🌀 Berantakan\n😴 Malas"],
+ ["Alat bantu yang [[membantu]]","Pakai **template, checklist,** atau aplikasi yang memudahkan.","🧩 Template\n✅ Checklist\n📱 Aplikasi"],
+ ["Bonus: [[trik cepat]] ⚡","Satu trik kecil yang **menghemat banyak waktu**. Tulis trik andalanmu!","⚡ Cepat\n💡 Ide\n🎁 Bonus"]],
+ z:["Mau tips [[lainnya]]? 🙌","**Follow** dan **simpan** postingan ini, tips baru menyusul!","➕ Follow\n💾 Simpan\n💬 Komen"]}),
+T=>({h:[`Peluang [[cuan]] dari ${T} 💰`,"Modal kecil, bisa **mulai dari rumah**. Penasaran caranya?","🏠 Dari rumah\n💸 Modal kecil\n⏰ Fleksibel"],
+ m:[["Kenapa [[banyak dicari]]?","Karena **kebutuhannya nyata** dan bisa dijual berulang kali.","🔎 Dicari\n🔁 Berulang\n📈 Potensial"],
+ ["Modal [[kecil]], bisa mulai","Cukup **laptop atau HP**, kreativitas, dan niat belajar.","📱 HP\n💻 Laptop\n🔥 Niat"],
+ ["Langkah 1: [[Siapin produk]]","Pilih produk yang **dibutuhkan orang** dan mudah kamu buat.","📄 Produk\n🎯 Target\n✍️ Buat"],
+ ["Langkah 2: [[Bikin toko]]","Buka **toko online** gratis, lalu upload produkmu.","🏪 Toko\n⬆️ Upload\n💳 Bayar"],
+ ["Langkah 3: [[Promosi]]","Sebar lewat **WA, grup, dan konten** tiap hari.","💬 WA\n🎬 Konten\n📱 Live"],
+ ["Hasilnya? [[Cuan jalan]]! 🤑","Produk digital bisa **dijual berulang** tanpa stok.","♾️ Berulang\n📦 Tanpa stok\n⏰ Otomatis"],
+ ["Hindari [[3 kesalahan]] ini","**Asal jual**, malas promosi, dan nggak melayani pembeli.","❌ Asal\n😴 Malas\n🙈 Cuek"],
+ ["Tips biar [[makin laku]] ✨","Tunjukkan **contoh hasil**, kasih bonus kecil, balas chat cepat.","🖼️ Contoh\n🎁 Bonus\n⚡ Cepat"]],
+ z:["Siap [[mulai jualan]]? 🚀","**Simpan** postingan ini dan **komen MAU** untuk panduan lengkapnya.","💾 Simpan\n💬 Komen\n🔗 Link bio"]})];
+function template(){const T=$("topic").value.trim()||"produk digital",n=+$("n").value,p=TPL[st.k](T),cta=$("cta").value.trim();
+ if(cta)p.z[1]=`**${cta}**`;
+ st.slides=[p.h,...p.m.slice(0,n-2),p.z].map(x=>({t:x[0],n:x[1],c:x[2],sc:0,bg:0,ly:0,ip:"",img:null,full:0}));autoVisual();st.i=0;
+ $("cap").value=`${T} ✨\n\n${cta||"Komen MAU atau klik link di bio ya 💛"}\n\n#${T.split(/\s+/).slice(0,2).join("").toLowerCase().replace(/[^a-z0-9]/g,"")} #produkdigital #kontenkreator`;render()}
+const SCL=()=>SC.map((s,i)=>i+"="+s).join(", ");
+const ctx=()=>`Tema: ${$("topic").value}. Target audiens: ${$("aud").value||"umum"}. Fakta yang wajib dipakai apa adanya (jangan menambah angka, harga, atau klaim lain): ${$("facts").value.trim()||"(tidak ada)"}. Arah isi: ${KINDS[st.k]}. Gaya bahasa: ${TONES[st.tone]}. Ajakan di slide terakhir: ${$("cta").value.trim()||"komen MAU atau klik link di bio"}.`;
+async function ai(sample){const b=$("ai"),n=+$("n").value;b.disabled=true;$("msg").textContent="Sedang menulis isi carousel… (±20–40 detik)";
+ try{const r=await sample.json(`Kamu copywriter sekaligus art director carousel Instagram berbahasa Indonesia. ${ctx()} Buat tepat ${n} slide dengan ISI YANG SPESIFIK untuk tema ini, bukan kerangka umum: slide 1 hook kuat, slide tengah membahas satu poin berbeda per slide, slide terakhir ajakan (CTA). Bila butuh data yang tidak diberikan, tulis [isi ...] dan jangan mengarang harga, angka penjualan, atau testimoni. Pilih visual yang paling relevan dengan isi tiap slide dan bervariasi antar slide: sc = indeks dari [${SCL()}] (jangan sama dengan slide sebelumnya), bg = latar 0-5 dari [${BGN.map((s,i)=>i+"="+s).join(", ")}] sesuai suasana tema, ly = tata letak judul 0-2 dari [${LYN.map((s,i)=>i+"="+s).join(", ")}]. Balas JSON saja: {"caption":"caption lengkap + 5 hashtag relevan","slides":[{"t":"judul maks 12 kata; bungkus 2-4 kata inti dengan [[ ]]; boleh akhiri 1 emoji","n":"catatan maks 25 kata; bungkus 1-2 frasa penting dengan ** **","c":["emoji + spasi + label 1-2 kata","...","..."],"ip":"ide adegan gambar, 1 kalimat Inggris: siapa/apa, sedang apa, di mana","sc":0,"bg":0,"ly":0}]}`);
+ let prev=-1;st.slides=r.slides.slice(0,10).map((x,i)=>{const t=String(x.t||""),nn=String(x.n||""),c=(Array.isArray(x.c)?x.c:[]).slice(0,3).map(String).join("\n");let sc=parseInt(x.sc);if(!(sc>=0&&sc<SCN.length))sc=pickScene(t+" "+nn,prev,i,null);prev=sc;
+  const bg=parseInt(x.bg),ly=parseInt(x.ly);return{t,n:nn,c,sc,bg:bg>=0&&bg<6?bg:0,ly:ly>=0&&ly<3?ly:0,ip:String(x.ip||""),img:null,full:0}});
+ $("cap").value=String(r.caption||"");st.i=0;render();$("msg").textContent="Selesai! Geser untuk lihat hasilnya."}
+ catch(e){$("msg").textContent=e&&e.code=="rate_limited"?"Lagi ramai, coba lagi sebentar atau pakai template.":"AI belum bisa dipakai sekarang. Coba lagi atau pakai Generate cepat."}
+ b.disabled=false}
+async function revise(){const sl=st.slides[st.i],ins=$("frev").value.trim(),b=$("revbtn");if(!SM||!ins)return;b.disabled=true;b.textContent="Menulis ulang…";
+ try{const r=await SM.json(`Revisi satu slide carousel Instagram berbahasa Indonesia. ${ctx()} Slide saat ini: ${JSON.stringify({t:sl.t,n:sl.n,c:sl.c.split("\n")})}. Instruksi revisi: ${ins}. Pertahankan format: t pakai [[ ]] untuk highlight, n pakai ** ** untuk tebal, c tepat 3 item "emoji label". Jangan mengarang angka atau harga. Bila topik slide berubah, sesuaikan sc (indeks dari [${SCL()}]). Balas JSON saja: {"t":"","n":"","c":["","",""],"sc":0}`);
+  sl.t=String(r.t||sl.t);sl.n=String(r.n||sl.n);if(Array.isArray(r.c)&&r.c.length)sl.c=r.c.slice(0,3).map(String).join("\n");const k=parseInt(r.sc);if(k>=0&&k<SCN.length&&k!=sl.sc){sl.sc=k;sl.img=null}
+  redrawOne();fill();$("frev").value=""}catch(e){$("msg").textContent="Revisi belum berhasil. Coba lagi."}
+ b.disabled=false;b.textContent="🪄 Revisi slide ini dengan AI"}
+function blob(i){const cv=document.createElement("canvas");draw(cv,st.slides[i],i,1);return new Promise(r=>cv.toBlob(r,"image/png"))}
+async function dl(f){$("dmsg").textContent="Menyiapkan…";try{await dls.save(await f());$("dmsg").textContent=""}catch(e){$("dmsg").textContent="Unduhan batal atau gagal. Coba lagi, ya."}}
+$("one").onclick=()=>dl(async()=>({filename:`slide-${st.i+1}.png`,data:await blob(st.i)}));
+$("all").onclick=()=>{if(typeof JSZip==="undefined"){(async()=>{$("dmsg").textContent="ZIP tidak tersedia, slide diunduh satu per satu…";for(let i=0;i<st.slides.length;i++){await browserSave({filename:`slide-${String(i+1).padStart(2,"0")}.png`,data:await blob(i)})}$("dmsg").textContent=""})();return}dl(async()=>{const z=new JSZip();for(let i=0;i<st.slides.length;i++)z.file(`slide-${String(i+1).padStart(2,"0")}.png`,await blob(i));return{filename:"carousel.zip",data:await z.generateAsync({type:"blob"})}})};
+try{const o=JSON.parse(localStorage.getItem("studioKartun"));if(o&&o.slides&&o.slides.length){$("aud").value=o.aud||"";$("facts").value=o.facts||"";$("cta").value=o.cta||"";Object.assign(st,{tone:o.tone|0,v:(o.sv==2&&STY[o.v])?o.v:0,swipe:o.swipe===0?0:1,th:o.th,r:R[o.r]?o.r:st.r,k:o.k,i:0,nav:o.nav,slides:o.slides.map(x=>({...x,img:null}))});$("brand").value=o.brand||"TokoKamu.id";$("topic").value=o.topic||"";$("cap").value=o.cap||"";$("n").value=$("nv").textContent=o.slides.length}}catch(e){}
+chips("kinds",KINDS,st.k,v=>{st.k=v;save()});chips("tones",["Santai","Profesional","Ceria"],st.tone,v=>{st.tone=v;save()});
+chips("styles",STY.map(x=>x.n),st.v,v=>{st.v=v;$("sdesc").textContent=STY[v].d;render()});$("sdesc").textContent=STY[st.v].d;
+chips("themes",TH.map(t=>t.n),st.th,v=>{st.th=v;render()},TH.map(t=>[t.b[0],t.p]));
+chips("ratios",Object.keys(R),Object.keys(R).indexOf(st.r),v=>{st.r=Object.keys(R)[v];render()});
+chips("navc",["Tampil","Sembunyi"],st.nav?0:1,v=>{st.nav=v?0:1;render()});chips("swc",["Tampil","Sembunyi"],st.swipe===0?1:0,v=>{st.swipe=v?0:1;render()});
+$("n").oninput=()=>$("nv").textContent=$("n").value;
+$("tpl").onclick=()=>{template();$("msg").textContent="Selesai! Edit teksnya di bagian 4."};
+[["ft","t"],["fn","n"],["fc","c"],["fip","ip"]].forEach(([id,p])=>$(id).oninput=()=>{st.slides[st.i][p]=$(id).value;redrawOne()});
+$("brand").oninput=render;$("cap").oninput=save;
+$("autov").onclick=()=>{autoVisual();render()};
+$("mixv").onclick=()=>{st.slides.forEach(sl=>{sl.bg=Math.floor(Math.random()*6);sl.ly=Math.floor(Math.random()*3)});render()};
+$("revbtn").onclick=revise;
+["aud","facts","cta","topic"].forEach(id=>$(id).addEventListener("input",save));
+$("file").onchange=e=>{const f=e.target.files[0],sl=st.slides[st.i];if(!f)return;const m=new Image(),u=URL.createObjectURL(f);m.onload=()=>{sl.img=m;redrawOne();URL.revokeObjectURL(u)};m.src=u;e.target.value=""};
+$("rmimg").onclick=()=>{st.slides[st.i].img=null;redrawOne()};
+function mkPrompt(i){const sl=st.slides[i],d=SCN[sl.sc],T=TH[st.th];
+ const idea=(sl.ip||"").trim()||`${d.ip||"a cute illustration"}, topic: ${(sl.t||"").replace(/\[\[|\]\]/g,"")}`;
+ return `${STY[st.v].p}. Scene: ${idea}. Color palette: soft ${T.n.toLowerCase()} pastel tones. Vertical ${st.r.split(" ")[0]} composition with empty space in the upper half for headline text. No text, no letters, no logos, no watermark.`}
+async function cp(btn,txt,lbl){try{await navigator.clipboard.writeText(txt);btn.textContent="✅ Tersalin"}catch(e){btn.textContent="Salin manual: "+txt}setTimeout(()=>btn.textContent=lbl,2500)}
+$("pr").onclick=()=>cp($("pr"),mkPrompt(st.i),"📋 Salin prompt slide ini");
+$("prall").onclick=()=>cp($("prall"),st.slides.map((_,i)=>`Slide ${i+1}:\n${mkPrompt(i)}`).join("\n\n"),"📋 Salin prompt semua slide");
+$("prev").onclick=()=>go(st.i-1);$("next").onclick=()=>go(st.i+1);
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowLeft")go(st.i-1);if(e.key=="ArrowRight")go(st.i+1)});
+let tm;$("stage").addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const g=$("stage"),i=Math.round(g.scrollLeft/(g.clientWidth+12));if(i!=st.i&&st.slides[i]){st.i=i;fill()}},120)});
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("cap").value);$("copy").textContent="✅ Tersalin"}catch(e){$("cap").select();$("copy").textContent="Tahan teks untuk menyalin"}setTimeout(()=>$("copy").textContent="📋 Salin caption",2000)};
+if(st.slides.length)render();else template();
+document.fonts&&Promise.all(["800 40px 'Baloo 2'","800 40px Nunito","700 40px Nunito"].map(f=>document.fonts.load(f))).then(render,()=>{});
+function browserSave(o){return new Promise(r=>{const u=URL.createObjectURL(o.data),a=document.createElement("a");a.href=u;a.download=o.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>{URL.revokeObjectURL(u);r()},400)})}
+if(!(window.claude&&claude.use)){dls={save:browserSave};$("dl").hidden=false}
+if(window.claude&&claude.use){claude.use("downloads").then(d=>{if(d){dls=d;$("dl").hidden=false}});claude.use("sample").then(s=>{if(s){SM=s;$("revbox").hidden=false;$("ai").hidden=false;$("ai").onclick=()=>ai(s)}})}
+
+const CARDS=[{v:0,th:0,sl:{t:"Jualan [[Produk Digital]] Jadi Mudah",n:"Tinggal ketik tema",c:"✂️ Cetak\n📱 Di HP\n🎀 Siap jual",sc:1,bg:0,ly:0,ip:"",img:null,full:0}},
+{v:2,th:1,sl:{t:"Visual [[Cantik]] Tiap Slide",n:"Pilih gaya favoritmu",c:"🎨 13 gaya\n🖼️ 28 visual\n⬇️ Unduh PNG",sc:4,bg:2,ly:0,ip:"",img:null,full:0}},
+{v:5,th:2,sl:{t:"Geser, Simpan, [[Bagikan]]",n:"Siap posting",c:"💡 Ide\n📚 Materi\n💌 Ajak beli",sc:9,bg:3,ly:0,ip:"",img:null,full:0}}];
+function drawCard(cv,k,q){const s0={v:st.v,th:st.th,r:st.r,nav:st.nav},C=CARDS[k];st.v=C.v;st.th=C.th;st.r="4:5 IG";st.nav=0;try{draw(cv,C.sl,0,q)}finally{st.v=s0.v;st.th=s0.th;st.r=s0.r;st.nav=s0.nav}}
+try{["hc1","hc2","hc3"].forEach((id,k)=>{const cv=$(id);if(cv)drawCard(cv,k,.2)})}catch(e){}
+
+async function showImgs(){const g=$("galbox"),m=$("galmsg");g.textContent="";m.textContent="Menyiapkan gambar…";
+ for(let i=0;i<st.slides.length;i++){const cv=document.createElement("canvas");draw(cv,st.slides[i],i,1);const im=new Image();im.src=cv.toDataURL("image/png");im.alt="Slide "+(i+1);im.style.cssText="width:100%;border-radius:14px;border:1px solid var(--ln);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto";const w=document.createElement("div");const l=document.createElement("div");l.textContent="Slide "+(i+1);l.style.cssText="font-size:12px;font-weight:800;color:var(--mut);margin-bottom:4px";w.appendChild(l);w.appendChild(im);const a=document.createElement("a");a.href=im.src;a.download="slide-"+String(i+1).padStart(2,"0")+".png";a.textContent="⬇️ Unduh slide "+(i+1);a.style.cssText="display:inline-block;margin-top:6px;font-weight:800;font-size:13px;color:var(--ac)";w.appendChild(a);g.appendChild(w)}
+ m.textContent="Selesai. Di HP: tekan lama pada gambar lalu pilih Simpan gambar. Di komputer: klik kanan, Simpan gambar, atau klik tautan Unduh."}
+$("showimg").onclick=()=>{try{showImgs()}catch(e){$("galmsg").textContent="Gagal menyiapkan gambar. Coba lagi, ya."}};
+if(navigator.canShare&&navigator.share){$("shareimg").hidden=false;$("shareimg").onclick=async()=>{const m=$("galmsg");try{m.textContent="Menyiapkan…";const fs=[];for(let i=0;i<st.slides.length;i++)fs.push(new File([await blob(i)],"slide-"+String(i+1).padStart(2,"0")+".png",{type:"image/png"}));if(navigator.canShare({files:fs})){await navigator.share({files:fs,title:"Carousel Slidely"});m.textContent=""}else m.textContent="HP ini belum mendukung berbagi gambar. Pakai tombol Tampilkan gambar."}catch(e){m.textContent="Dibatalkan atau gagal. Coba tombol Tampilkan gambar."}}}
+</script></body></html>
